@@ -1,0 +1,692 @@
+---
+// À RENSEIGNER : tant que l'adresse est vide, le bouton de contact ne mène à personne.
+const contactEmail = "";
+const contactHref = contactEmail
+  ? `mailto:${contactEmail}?subject=${encodeURIComponent("Projet d'automatisation")}`
+  : "mailto:";
+
+const title = "Yannomatiq — Automatisez l'inutile";
+const description = "Yannomatiq : des automatisations pour simplifier votre quotidien professionnel et libérer votre temps.";
+
+const navLinks = [
+  { href: "#accueil", label: "Accueil" },
+  { href: "#workflows", label: "Workflows" },
+  { href: "#apropos", label: "À propos" },
+  { href: "#contact", label: "Contact" },
+];
+
+const flowSteps = [
+  { icon: "✉", title: "Nouveau message", meta: "Gmail · Déclencheur" },
+  { icon: "⌘", title: "Traitement automatique", meta: "n8n · Automatisation" },
+  { icon: "▦", title: "Données enregistrées", meta: "Google Sheets · Résultat" },
+];
+
+const benefits = [
+  { icon: "↗", title: "Gagner du temps", text: "Réduisez les manipulations répétitives et consacrez davantage de temps à votre activité." },
+  { icon: "◎", title: "Limiter les erreurs", text: "Fiabilisez vos processus en évitant les oublis et les recopies manuelles." },
+  { icon: "⌘", title: "Travailler plus simplement", text: "Faites communiquer vos outils pour créer un environnement de travail plus fluide." },
+];
+
+// Ajoutez `url: "/workflows/..."` à un élément quand sa page existe.
+const workflows = [
+  {
+    category: "Productivité",
+    title: "Trier et organiser vos emails",
+    description: "Classez automatiquement vos emails pour retrouver les informations importantes plus rapidement.",
+    tools: ["Gmail", "Google Sheets"],
+  },
+  {
+    category: "Communication",
+    title: "Notifier votre équipe",
+    description: "Recevez automatiquement des notifications lorsqu'un événement important se produit.",
+    tools: ["Google Forms", "Slack"],
+  },
+  {
+    category: "Organisation",
+    title: "Centraliser vos informations",
+    description: "Regroupez vos données dans un espace unique sans avoir à tout recopier manuellement.",
+    tools: ["Web", "Notion"],
+  },
+];
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#29343A" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <title>{title}</title>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="header">
+      <a class="logo" href="#accueil" aria-label="Yannomatiq, accueil">
+        <span class="logo-symbol" aria-hidden="true">Y.</span>
+        <span>Yannomatiq</span>
+      </a>
+
+      <nav class="navigation" aria-label="Navigation principale">
+        {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+
+      <a class="header-button" href="#workflows">Explorer les workflows <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="contenu">
+      <section class="hero" id="accueil">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="status-dot"></span>
+            L'automatisation accessible à tous
+          </div>
+
+          <h1>Automatisez l'inutile.<br /><span>Libérez votre temps.</span></h1>
+
+          <p class="hero-description">
+            Moins de tâches répétitives, plus de temps pour ce qui compte vraiment.
+            Découvrez des automatisations conçues pour simplifier votre quotidien.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#workflows">Découvrir les workflows <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#apropos">En savoir plus</a>
+          </div>
+
+          <div class="hero-note">
+            <span class="note-line"></span>
+            Des solutions concrètes, sans complexité inutile.
+          </div>
+        </div>
+
+        <div class="hero-visual" role="img" aria-label="Illustration d'un workflow automatisé">
+          <div class="visual-glow"></div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+
+          <div class="workflow-card">
+            <div class="workflow-top">
+              <span class="workflow-label">WORKFLOW AUTOMATISÉ</span>
+              <span class="live"><span></span> ACTIF</span>
+            </div>
+
+            {flowSteps.map((step, index) => (
+              <>
+                {index > 0 && <div class="connector"></div>}
+                <div class="flow-node">
+                  <div class="node-icon">{step.icon}</div>
+                  <div class="node-text">
+                    <strong>{step.title}</strong>
+                    <small>{step.meta}</small>
+                  </div>
+                  <span class="node-check">✓</span>
+                </div>
+              </>
+            ))}
+
+            <div class="workflow-bottom">
+              <span class="bottom-dot"></span>
+              <span>Exécution terminée</span>
+              <span class="duration">1,2 s</span>
+            </div>
+          </div>
+
+          <div class="floating-tag tag-top">+ Temps gagné</div>
+          <div class="floating-tag tag-bottom">Automatisation réussie ✓</div>
+        </div>
+      </section>
+
+      <section class="benefits" id="apropos">
+        <div class="section-heading">
+          <span class="section-kicker">POURQUOI AUTOMATISER ?</span>
+          <h2>Votre temps mérite mieux.</h2>
+          <p>Les tâches répétitives occupent vos journées. L'automatisation permet de reprendre le contrôle.</p>
+        </div>
+
+        <div class="benefit-grid">
+          {benefits.map((benefit) => (
+            <article class="benefit">
+              <div class="benefit-icon" aria-hidden="true">{benefit.icon}</div>
+              <h3>{benefit.title}</h3>
+              <p>{benefit.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="library" id="workflows">
+        <div class="library-heading">
+          <div>
+            <span class="section-kicker">BIBLIOTHÈQUE GRATUITE</span>
+            <h2>Des workflows prêts à l'emploi.</h2>
+            <p>Découvrez des automatisations pour simplifier différentes tâches de votre quotidien.</p>
+          </div>
+          <span class="library-count">{String(workflows.length).padStart(2, "0")} EXEMPLES</span>
+        </div>
+
+        <div class="workflow-grid">
+          {workflows.map((workflow, index) => (
+            <article class="workflow-item">
+              <div class="item-top">
+                <span class="item-number">{String(index + 1).padStart(2, "0")}</span>
+                <span class="category">{workflow.category}</span>
+              </div>
+              <h3>{workflow.title}</h3>
+              <p>{workflow.description}</p>
+              <div class="tool-list">
+                {workflow.tools.map((tool) => <span>{tool}</span>)}
+              </div>
+              <a class="item-link" href={workflow.url ?? "#contact"} aria-label={`Découvrir : ${workflow.title}`}>Découvrir <span aria-hidden="true">↗</span></a>
+            </article>
+          ))}
+        </div>
+
+        <p class="library-footnote">La bibliothèque de workflows sera enrichie progressivement.</p>
+      </section>
+
+      <section class="custom-section" id="contact">
+        <div class="custom-content">
+          <span class="section-kicker">UN BESOIN PARTICULIER ?</span>
+          <h2>Votre activité est unique.<br /><span>Vos automatisations aussi.</span></h2>
+          <p>
+            Chaque entreprise a ses propres habitudes et contraintes.
+            L'objectif est de concevoir des automatisations adaptées à votre fonctionnement réel.
+          </p>
+          <a class="button button-light" href={contactHref}>Parlons de votre projet <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="custom-decoration" aria-hidden="true">
+          <div class="deco-circle circle-one"></div>
+          <div class="deco-circle circle-two"></div>
+          <div class="deco-center">Y.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="logo footer-logo" href="#accueil">
+        <span class="logo-symbol" aria-hidden="true">Y.</span>
+        <span>Yannomatiq</span>
+      </a>
+      <p>Automatisez l'inutile. Libérez votre temps.</p>
+      <span class="copyright">© {new Date().getFullYear()} Yannomatiq. Tous droits réservés.</span>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    /* Palette de marque */
+    --anthracite: #29343A;
+    --turquoise: #4FAE9A;
+    --orange: #E5A052;
+    --off-white: #F3F5F4;
+    /* Nuances dérivées */
+    --surface: #354249;
+    --anthracite-deep: #202a2f;
+    --turquoise-ink: #256b5c; /* texte turquoise sur fond clair */
+    --muted: #526168;         /* texte secondaire sur fond clair */
+    --muted-dark: #b6c1c4;    /* texte secondaire sur fond sombre */
+    --border: rgba(243,245,244,.17);
+    --border-light: #d7dfdc;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--off-white);
+    color: var(--anthracite);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+
+<style>
+  .skip-link { position: absolute; left: 12px; top: -80px; z-index: 10; padding: 12px; background: var(--orange); color: var(--anthracite); }
+  .skip-link:focus { top: 12px; }
+
+  .header {
+    min-height: 82px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background: var(--anthracite);
+    color: var(--off-white);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 19px;
+    font-weight: 750;
+    letter-spacing: -.6px;
+  }
+
+  .logo-symbol {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--turquoise);
+    color: var(--anthracite);
+    font-weight: 850;
+  }
+
+  .navigation {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    color: rgba(243,245,244,.72);
+    font-size: 0.9375rem;
+  }
+
+  .navigation a:hover { color: var(--turquoise); }
+
+  .header-button {
+    padding: 12px 17px;
+    border: 1px solid var(--orange);
+    border-radius: 6px;
+    color: var(--off-white);
+    font-size: 0.875rem;
+    font-weight: 650;
+  }
+
+  .header-button span, .button span { margin-left: 9px; color: var(--orange); }
+
+  .hero {
+    min-height: 650px;
+    padding: 95px 10% 100px;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 55px;
+    overflow: hidden;
+    background:
+      linear-gradient(rgba(79,174,154,.06) 1px, transparent 1px) 0 0 / 44px 44px,
+      linear-gradient(90deg, rgba(79,174,154,.06) 1px, transparent 1px) 0 0 / 44px 44px,
+      var(--anthracite);
+    color: var(--off-white);
+  }
+
+  .hero-content { max-width: 610px; }
+
+  .eyebrow, .section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--turquoise);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .status-dot, .live span, .bottom-dot {
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+    border-radius: 50%;
+    background: var(--turquoise);
+  }
+
+  h1 {
+    margin: 26px 0 22px;
+    font-size: clamp(2.25rem, 1.1rem + 4.4vw, 4.25rem);
+    line-height: 1.07;
+    letter-spacing: -3.2px;
+    font-weight: 760;
+  }
+
+  h1 span, .custom-content h2 span { color: var(--turquoise); }
+
+  .hero-description {
+    max-width: 490px;
+    color: rgba(243,245,244,.68);
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 32px;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 20px;
+    border-radius: 5px;
+    font-size: 0.875rem;
+    font-weight: 750;
+    transition: transform .2s, background .2s;
+  }
+
+  .button:hover { transform: translateY(-2px); }
+
+  .button-primary {
+    background: var(--orange);
+    color: var(--anthracite);
+  }
+
+  .button-primary span { color: var(--anthracite); }
+
+  .button-secondary {
+    border: 1px solid var(--border);
+    color: var(--off-white);
+  }
+
+  .hero-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 48px;
+    color: rgba(243,245,244,.68);
+    font-size: 0.8125rem;
+  }
+
+  .note-line { width: 27px; height: 1px; background: var(--turquoise); }
+
+  .hero-visual {
+    min-height: 500px;
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+
+  .visual-glow {
+    position: absolute;
+    width: 290px;
+    height: 290px;
+    border-radius: 50%;
+    background: rgba(79,174,154,.13);
+    filter: blur(55px);
+  }
+
+  .orbit {
+    position: absolute;
+    width: 90%;
+    height: 65%;
+    border: 1px solid rgba(79,174,154,.35);
+    border-radius: 50%;
+    transform: rotate(-15deg);
+  }
+
+  .orbit-two {
+    width: 75%;
+    height: 90%;
+    transform: rotate(40deg);
+    border-color: var(--border);
+  }
+
+  .workflow-card {
+    z-index: 1;
+    width: min(100%, 370px);
+    padding: 22px;
+    border: 1px solid rgba(243,245,244,.16);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 25px 80px rgba(0,0,0,.25);
+  }
+
+  .workflow-top, .workflow-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .workflow-label, .live, .workflow-bottom {
+    font-size: 0.6875rem;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+  }
+
+  .workflow-label { color: var(--muted-dark); }
+
+  .live {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--turquoise);
+  }
+
+  .live span { width: 5px; height: 5px; }
+
+  .flow-node {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 10px;
+    margin-top: 16px;
+    border: 1px solid rgba(243,245,244,.1);
+    border-radius: 7px;
+    background: rgba(243,245,244,.035);
+  }
+
+  .node-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    background: rgba(79,174,154,.17);
+    color: var(--turquoise);
+    font-size: 17px;
+  }
+
+  
+  .node-text { display: grid; gap: 4px; flex: 1; }
+  .node-text strong { color: var(--off-white); font-size: 0.75rem; }
+  .node-text small { color: var(--muted-dark); font-size: 0.6875rem; }
+  .node-check { color: var(--turquoise); font-size: 0.9375rem; }
+
+  .connector {
+    height: 15px;
+    margin-left: 26px;
+    border-left: 1px dashed rgba(79,174,154,.55);
+  }
+
+  .workflow-bottom {
+    justify-content: flex-start;
+    gap: 8px;
+    margin-top: 19px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    color: var(--muted-dark);
+    letter-spacing: .3px;
+  }
+
+  .workflow-bottom .duration { margin-left: auto; color: var(--orange); font-family: ui-monospace, monospace; }
+
+  .floating-tag {
+    z-index: 2;
+    position: absolute;
+    padding: 11px 14px;
+    border: 1px solid rgba(243,245,244,.14);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--off-white);
+    font-size: 0.75rem;
+    font-weight: 650;
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+  }
+
+  .tag-top { top: 8px; right: 0; }
+  .tag-bottom { bottom: 8px; left: 0; color: var(--turquoise); }
+
+  .benefits, .library {
+    padding: 105px 10%;
+  }
+
+  .benefits .section-kicker, .library .section-kicker { color: var(--turquoise-ink); }
+  .section-heading { max-width: 610px; margin-bottom: 48px; }
+  .section-heading h2, .library-heading h2 {
+    margin: 15px 0;
+    font-size: clamp(30px, 4vw, 43px);
+    letter-spacing: -1.7px;
+  }
+
+  .section-heading p, .library-heading p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.8;
+  }
+
+  .benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .benefit {
+    padding: 28px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .benefit-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: rgba(79,174,154,.13);
+    color: var(--turquoise-ink);
+    font-size: 20px;
+  }
+
+  .benefit h3 { margin: 22px 0 10px; font-size: 16px; }
+  .benefit p { margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.8; }
+
+  .library { background: #e9eeec; }
+
+  .library-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 38px;
+  }
+
+  .library-heading > div { max-width: 620px; }
+  .library-count { padding: 9px 12px; border: 1px solid var(--border-light); border-radius: 4px; color: var(--muted); font-size: 0.75rem; letter-spacing: 1px; white-space: nowrap; }
+
+  .workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .workflow-item {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .item-top { display: flex; justify-content: space-between; align-items: center; }
+  .item-number { color: var(--muted); font-size: 0.8125rem; font-weight: 750; }
+  .category { padding: 6px 9px; border-radius: 4px; background: rgba(79,174,154,.13); color: var(--turquoise-ink); font-size: 0.75rem; font-weight: 700; }
+  .workflow-item h3 { margin: 27px 0 10px; font-size: 17px; letter-spacing: -.3px; }
+  .workflow-item p { margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.8; }
+  .tool-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
+  .tool-list span { padding: 6px 8px; border-radius: 4px; background: #f0f3f2; color: var(--muted); font-size: 0.75rem; }
+  .item-link { display: flex; justify-content: space-between; margin-top: auto; padding-top: 22px; color: var(--turquoise-ink); font-size: 0.8125rem; font-weight: 750; }
+  .item-link span { font-size: 1rem; }
+  .library-footnote { margin: 25px 0 0; color: var(--muted); font-size: 0.75rem; }
+
+  .custom-section {
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 75px 10%;
+    overflow: hidden;
+    background: var(--anthracite);
+    color: var(--off-white);
+  }
+
+  .custom-content { max-width: 610px; position: relative; z-index: 1; }
+  .custom-content h2 { margin: 18px 0; font-size: clamp(32px, 4vw, 47px); line-height: 1.15; letter-spacing: -1.8px; }
+  .custom-content p { max-width: 490px; margin-bottom: 27px; color: rgba(243,245,244,.65); font-size: 0.9375rem; line-height: 1.9; }
+  .button-light { background: var(--orange); color: var(--anthracite); }
+  .button-light span { color: var(--anthracite); }
+
+  .custom-decoration { width: 260px; height: 260px; flex: 0 0 260px; position: relative; display: grid; place-items: center; }
+  .deco-circle { position: absolute; border: 1px solid rgba(79,174,154,.5); border-radius: 50%; }
+  .circle-one { width: 240px; height: 240px; }
+  .circle-two { width: 170px; height: 170px; border-color: rgba(243,245,244,.2); }
+  .deco-center { width: 85px; height: 85px; display: grid; place-items: center; border-radius: 23px; background: var(--turquoise); color: var(--anthracite); font-size: 35px; font-weight: 850; }
+
+  .footer {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px 7%;
+    background: var(--anthracite-deep);
+    color: var(--off-white);
+  }
+
+  .footer-logo { font-size: 16px; }
+  .footer-logo .logo-symbol { width: 30px; height: 30px; font-size: 0.9375rem; }
+  .footer p, .copyright { color: var(--muted-dark); font-size: 0.75rem; }
+
+  /* Tablette et mobile */
+  @media (max-width: 900px) {
+    .header { flex-wrap: wrap; padding: 17px 6%; }
+    .navigation { order: 3; width: 100%; justify-content: space-between; gap: 10px; }
+    .navigation a { padding: 8px 0; }
+    .hero { grid-template-columns: minmax(0, 1fr); padding: 70px 7%; }
+    .hero-content, .hero-visual { width: 100%; max-width: 610px; margin-inline: auto; }
+    .benefits, .library { padding: 80px 7%; }
+    .benefit-grid, .workflow-grid { grid-template-columns: minmax(0, 1fr); }
+    .workflow-item { min-height: 0; }
+    .custom-section { padding: 65px 7%; }
+    .custom-decoration { display: none; }
+  }
+
+  @media (max-width: 700px) {
+    .library-heading { align-items: flex-start; flex-direction: column; }
+    .footer { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (max-width: 420px) {
+    .navigation { font-size: 0.8125rem; }
+    h1 { letter-spacing: -2px; }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .button { width: 100%; }
+    .workflow-card { padding: 16px; }
+    .header-button { display: none; } /* doublon du lien « Workflows » */
+    .header .logo { font-size: 17px; }
+  }
+</style>
