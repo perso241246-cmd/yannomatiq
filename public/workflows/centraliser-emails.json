@@ -1,0 +1,345 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Exemple",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nom",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Téléphone"
+            },
+            {
+              "fieldLabel": "Entreprise"
+            },
+            {
+              "fieldLabel": "Besoin",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7365f358-c834-4383-8e3c-a9af0a36de60",
+      "name": "Demande de contact"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d6de6a32-c2b7-4bcb-ad7e-37dc8bc754f1",
+              "name": "id",
+              "value": "={{ $execution.id }}",
+              "type": "string"
+            },
+            {
+              "id": "03e63de4-3bbd-4ca3-a727-b6465a7c151d",
+              "name": "date_reception",
+              "value": "={{ $now.toFormat('dd/MM/yyyy') }}",
+              "type": "string"
+            },
+            {
+              "id": "ecd5b2aa-3962-4953-99cf-703dc8e8351f",
+              "name": "Nom",
+              "value": "={{ $json.Nom }}",
+              "type": "string"
+            },
+            {
+              "id": "8feaf122-9bb4-4625-b19f-f3038103436a",
+              "name": "Email",
+              "value": "={{ $json.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "27f752c6-a0df-4ddd-ab3d-df4e98a10e21",
+              "name": "Téléphone",
+              "value": "={{ $json['Téléphone'] }}",
+              "type": "string"
+            },
+            {
+              "id": "bd4e2b15-fae3-4267-9456-565132abc790",
+              "name": "Entreprise",
+              "value": "={{ $json.Entreprise }}",
+              "type": "string"
+            },
+            {
+              "id": "ab6608c5-f7c5-4fd8-8553-2cf770e133ec",
+              "name": "Besoin",
+              "value": "={{ $json.Besoin }}",
+              "type": "string"
+            },
+            {
+              "id": "5c2f418b-3f52-4fa3-9b60-6bf805fb8e4b",
+              "name": "statut",
+              "value": "Nouveau",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "e5bc00a1-a594-40bd-ac69-94f3858c7ad7",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "Ton document",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Ton document",
+          "mode": "url"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('Edit Fields').item.json.id }}",
+            "Date réception": "={{ $('Edit Fields').item.json.date_reception }}",
+            "Nom": "={{ $('Edit Fields').item.json.Nom }}",
+            "Email": "={{ $('Edit Fields').item.json.Email }}",
+            "Téléphone": "={{ $('Edit Fields').item.json['Téléphone'] }}",
+            "Entreprise": "={{ $('Edit Fields').item.json.Entreprise }}",
+            "Besoin": "={{ $('Edit Fields').item.json.Besoin }}",
+            "Statut": "={{ $('Edit Fields').item.json.statut }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date réception",
+              "displayName": "Date réception",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Nom",
+              "displayName": "Nom",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Téléphone",
+              "displayName": "Téléphone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Entreprise",
+              "displayName": "Entreprise",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Besoin",
+              "displayName": "Besoin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Statut",
+              "displayName": "Statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        0
+      ],
+      "id": "9ffe4ed2-3a45-4c2c-98a5-20a74dbaae58",
+      "name": "Append row in sheet"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "Ton document",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Ton document",
+          "mode": "url"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Email",
+              "lookupValue": "={{ $json.Email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        0
+      ],
+      "id": "43c14b60-c806-4825-9e77-eabde9b79aeb",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c720bd1b-6ce7-489b-a8e4-384fe4b797c9",
+              "leftValue": "={{ $json.Email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        672,
+        0
+      ],
+      "id": "9d14b8bb-d40b-4277-b547-9bc53a9abfa6",
+      "name": "If"
+    }
+  ],
+  "connections": {
+    "Demande de contact": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "pinData": {}
+}

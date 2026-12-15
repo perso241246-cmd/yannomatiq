@@ -30,22 +30,11 @@ const benefits = [
 // Ajoutez `url: "/workflows/..."` à un élément quand sa page existe.
 const workflows = [
   {
-    category: "Productivité",
-    title: "Trier et organiser vos emails",
-    description: "Classez automatiquement vos emails pour retrouver les informations importantes plus rapidement.",
-    tools: ["Gmail", "Google Sheets"],
-  },
-  {
-    category: "Communication",
-    title: "Notifier votre équipe",
-    description: "Recevez automatiquement des notifications lorsqu'un événement important se produit.",
-    tools: ["Google Forms", "Slack"],
-  },
-  {
-    category: "Organisation",
-    title: "Centraliser vos informations",
-    description: "Regroupez vos données dans un espace unique sans avoir à tout recopier manuellement.",
-    tools: ["Web", "Notion"],
+    category: "Gestion des prospects",
+    title: "Centraliser les demandes de contact",
+    description: "Collectez les demandes via un formulaire et centralisez automatiquement les informations dans Google Sheets.",
+    tools: ["n8n", "Google Forms", "Google Sheets"],
+    url: "/workflows/centraliser-emails.json",
   },
 ];
 ---
@@ -182,12 +171,19 @@ const workflows = [
               <div class="tool-list">
                 {workflow.tools.map((tool) => <span>{tool}</span>)}
               </div>
-              <a class="item-link" href={workflow.url ?? "#contact"} aria-label={`Découvrir : ${workflow.title}`}>Découvrir <span aria-hidden="true">↗</span></a>
+              <a class="item-link" href={workflow.url} download>
+                Télécharger gratuitement <span aria-hidden="true">↓</span>
+              </a>
             </article>
           ))}
         </div>
 
-        <p class="library-footnote">La bibliothèque de workflows sera enrichie progressivement.</p>
+        <div class="library-cta">
+          <p>La bibliothèque sera enrichie régulièrement avec de nouveaux workflows.</p>
+          <a class="button button-primary" href="#contact">
+            Envie de workflows plus avancés ? <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </section>
 
       <section class="custom-section" id="contact">
@@ -620,7 +616,7 @@ const workflows = [
   .tool-list span { padding: 6px 8px; border-radius: 4px; background: #f0f3f2; color: var(--muted); font-size: 0.75rem; }
   .item-link { display: flex; justify-content: space-between; margin-top: auto; padding-top: 22px; color: var(--turquoise-ink); font-size: 0.8125rem; font-weight: 750; }
   .item-link span { font-size: 1rem; }
-  .library-footnote { margin: 25px 0 0; color: var(--muted); font-size: 0.75rem; }
+  .library-cta { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }\n  .library-cta p { margin: 0; color: var(--muted); font-size: 0.8125rem; }
 
   .custom-section {
     min-height: 390px;
