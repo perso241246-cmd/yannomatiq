@@ -1,6 +1,6 @@
 ---
 // À RENSEIGNER : tant que l'adresse est vide, le bouton de contact ne mène à personne.
-const contactEmail = "";
+const contactEmail = "perso.241246@gmail.com";
 const contactHref = contactEmail
   ? `mailto:${contactEmail}?subject=${encodeURIComponent("Projet d'automatisation")}`
   : "mailto:";
@@ -35,6 +35,15 @@ const workflows = [
     description: "Collectez les demandes via un formulaire et centralisez automatiquement les informations dans Google Sheets.",
     tools: ["n8n", "Google Forms", "Google Sheets"],
     url: "/workflows/centraliser-emails.json",
+    guide: "/guides/centraliser-emails",
+  },
+  {
+    category: "Gestion des clients",
+    title: "Créer un dossier client automatiquement",
+    description: "Créez automatiquement un dossier pour chaque nouveau client dans Google Drive et centralisez ses informations dans Google Sheets.",
+    tools: ["n8n", "Google Drive", "Google Sheets"],
+    url: "/workflows/creer-dossier-client.json",
+    guide: "/guides/creer-dossier-client",
   },
 ];
 ---
@@ -175,9 +184,9 @@ const workflows = [
                 <a class="item-link" href={workflow.url} download>
                   Télécharger gratuitement <span aria-hidden="true">↓</span>
                 </a>
-                <a class="item-link" href="/guides/centraliser-emails" target="_blank">
-                  Guide d'installation <span aria-hidden="true">↗</span>
-                </a>
+<a class="item-link" href={workflow.guide} target="_blank" rel="noopener noreferrer">
+  Guide d'installation <span aria-hidden="true">↗</span>
+</a>
               </div>
             </article>
           ))}
@@ -209,14 +218,48 @@ const workflows = [
       </section>
     </main>
 
-    <footer class="footer">
-      <a class="logo footer-logo" href="#accueil">
-        <span class="logo-symbol" aria-hidden="true">Y.</span>
-        <span>Yannomatiq</span>
-      </a>
-      <p>Automatisez l'inutile. Libérez votre temps.</p>
-      <span class="copyright">© {new Date().getFullYear()} Yannomatiq. Tous droits réservés.</span>
-    </footer>
+<footer class="footer">
+  <div class="footer-brand">
+    <a class="logo footer-logo" href="#accueil">
+      <span class="logo-symbol" aria-hidden="true">Y.</span>
+      <span>Yannomatiq</span>
+    </a>
+    <p>Automatisez l'inutile. Libérez votre temps.</p>
+  </div>
+
+  <div class="footer-socials">
+    <a href="https://www.instagram.com/yannomatiq/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+      </svg>
+    </a>
+    <a href="https://www.tiktok.com/@yannomatiq" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M19.6 8.2a7.1 7.1 0 0 1-4.3-1.4v8.1a5.8 5.8 0 1 1-5-5.7v3.1a2.8 2.8 0 1 0 2 2.7V2h3a4.2 4.2 0 0 0 4.3 4.1z"/>
+      </svg>
+    </a>
+    <a href="https://www.youtube.com/@yannomatiq" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M23 7.1a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9ZM9.5 15.5v-7l6 3.5z"/>
+      </svg>
+    </a>
+    <a href="https://www.facebook.com/profile.php?id=61594177804520" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.8-.1-1.7-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8z"/>
+      </svg>
+    </a>
+    <a href={contactHref} aria-label="Email" title="Email">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2.5" y="4.5" width="19" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <span class="copyright">© {new Date().getFullYear()} Yannomatiq. Tous droits réservés.</span>
+</footer>
   </body>
 </html>
 
@@ -661,7 +704,41 @@ const workflows = [
   .footer-logo { font-size: 16px; }
   .footer-logo .logo-symbol { width: 30px; height: 30px; font-size: 0.9375rem; }
   .footer p, .copyright { color: var(--muted-dark); font-size: 0.75rem; }
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 
+.footer-brand p {
+  margin: 0;
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.footer-socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-dark);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-socials a:hover {
+  color: var(--turquoise);
+  transform: translateY(-2px);
+}
+
+.footer-socials svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+}
   /* Tablette et mobile */
   @media (max-width: 900px) {
     .header { flex-wrap: wrap; padding: 17px 6%; }
