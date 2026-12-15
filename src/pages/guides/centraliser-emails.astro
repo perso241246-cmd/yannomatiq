@@ -1,0 +1,246 @@
+
+---
+const title = "Guide d'installation — Centraliser les demandes de contact";
+const description = "Apprenez à installer et configurer le workflow n8n Yannomatiq pour centraliser vos demandes de contact dans Google Sheets.";
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title} | Yannomatiq</title>
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="/">YANNOMATIQ<span>.</span></a>
+      <a class="back" href="/#bibliotheque">← Retour aux workflows</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="eyebrow">GUIDE D'INSTALLATION · N8N</span>
+        <h1>Centraliser les demandes de contact.</h1>
+        <p>Configurez votre automatisation pour enregistrer automatiquement les demandes reçues dans Google Sheets.</p>
+        <div class="hero-actions">
+          <a class="primary" href="/workflows/centraliser-emails.json" download>Télécharger le workflow ↓</a>
+          <span>Temps estimé : 10 à 20 minutes</span>
+        </div>
+      </section>
+
+      <div class="layout">
+        <aside class="sidebar">
+          <p>CONTENU DU GUIDE</p>
+          <a href="#prerequis">01 · Prérequis</a>
+          <a href="#import">02 · Importer le workflow</a>
+          <a href="#formulaire">03 · Configurer le formulaire</a>
+          <a href="#sheets">04 · Préparer Google Sheets</a>
+          <a href="#connexion">05 · Connecter Google</a>
+          <a href="#test">06 · Tester le workflow</a>
+          <a href="#production">07 · Mise en production</a>
+        </aside>
+
+        <article class="content">
+          <section id="prerequis">
+            <span class="number">01</span>
+            <h2>Les prérequis</h2>
+            <p>Avant de commencer, assurez-vous de disposer de :</p>
+            <ul>
+              <li>Un compte n8n fonctionnel.</li>
+              <li>Un compte Google personnel ou professionnel.</li>
+              <li>Un document Google Sheets dans lequel enregistrer les demandes.</li>
+            </ul>
+            <div class="notice">
+              <strong>À savoir</strong>
+              Ce workflow est un modèle à personnaliser. Il ne fonctionne pas immédiatement après l'importation.
+            </div>
+          </section>
+
+          <section id="import">
+            <span class="number">02</span>
+            <h2>Importer le workflow</h2>
+            <ol>
+              <li>Téléchargez le fichier JSON avec le bouton en haut de cette page.</li>
+              <li>Connectez-vous à votre espace n8n.</li>
+              <li>Ouvrez la section Workflows.</li>
+              <li>Utilisez le menu d'importation depuis un fichier.</li>
+              <li>Sélectionnez le fichier <code>centraliser-emails.json</code>.</li>
+              <li>Vérifiez que les nœuds du workflow apparaissent correctement.</li>
+            </ol>
+          </section>
+
+          <section id="formulaire">
+            <span class="number">03</span>
+            <h2>Configurer le formulaire</h2>
+            <p>Ouvrez le nœud <strong>Demande de contact</strong>.</p>
+            <p>Remplacez le titre « Exemple » par un titre adapté à votre activité, par exemple « Demande de devis ».</p>
+            <p>Le formulaire contient les champs suivants :</p>
+            <div class="field-list">
+              <div><strong>Nom</strong><span class="required">Obligatoire</span></div>
+              <div><strong>Email</strong><span class="required">Obligatoire</span></div>
+              <div><strong>Téléphone</strong><span class="optional">Facultatif</span></div>
+              <div><strong>Entreprise</strong><span class="optional">Facultatif</span></div>
+              <div><strong>Besoin</strong><span class="required">Obligatoire</span></div>
+            </div>
+            <div class="notice">
+              <strong>Attention aux modifications</strong>
+              Si vous changez les noms des champs, vous devez également vérifier les correspondances dans le nœud « Edit Fields ».
+            </div>
+          </section>
+
+          <section id="sheets">
+            <span class="number">04</span>
+            <h2>Préparer Google Sheets</h2>
+            <p>Créez un nouveau document Google Sheets et nommez son onglet <code>Prospects</code>.</p>
+            <p>Sur la première ligne, ajoutez exactement les colonnes suivantes :</p>
+            <div class="columns">
+              <span>ID</span><span>Date réception</span>
+              <span>Nom</span><span>Email</span>
+              <span>Téléphone</span><span>Entreprise</span>
+              <span>Besoin</span><span>Statut</span>
+            </div>
+            <p>Respectez les intitulés afin de conserver la correspondance avec les champs du workflow.</p>
+          </section>
+
+          <section id="connexion">
+            <span class="number">05</span>
+            <h2>Connecter Google et renseigner le document</h2>
+            <p>Le workflow contient deux nœuds Google Sheets. Les deux doivent être configurés.</p>
+            <ol>
+              <li>Ouvrez le premier nœud Google Sheets.</li>
+              <li>Dans Credentials, connectez votre propre compte Google.</li>
+              <li>Dans Document, sélectionnez votre fichier Google Sheets.</li>
+              <li>Dans Sheet, sélectionnez l'onglet <code>Prospects</code>.</li>
+              <li>Répétez exactement la même configuration dans le second nœud Google Sheets.</li>
+            </ol>
+            <div class="notice">
+              <strong>Important</strong>
+              Les deux nœuds doivent utiliser le même document et le même onglet. Chaque client doit connecter son propre compte Google. Ne partagez jamais vos identifiants.
+            </div>
+          </section>
+
+          <section id="test">
+            <span class="number">06</span>
+            <h2>Tester le workflow</h2>
+            <p>Avant de mettre le workflow en production, effectuez un test complet.</p>
+            <ol>
+              <li>Enregistrez votre workflow.</li>
+              <li>Lancez un test depuis n8n.</li>
+              <li>Ouvrez le formulaire généré par le nœud de déclenchement.</li>
+              <li>Envoyez une demande fictive avec une adresse email de test.</li>
+              <li>Vérifiez que les informations apparaissent dans Google Sheets.</li>
+              <li>Testez également une seconde demande avec la même adresse email.</li>
+            </ol>
+            <div class="notice">
+              <strong>En cas de problème</strong>
+              Vérifiez les autorisations Google, les identifiants connectés, le document sélectionné et les noms des colonnes.
+            </div>
+          </section>
+
+          <section id="production">
+            <span class="number">07</span>
+            <h2>Passer en production</h2>
+            <ol>
+              <li>Vérifiez que tous les tests sont concluants.</li>
+              <li>Activez le workflow dans n8n.</li>
+              <li>Récupérez l'URL de production du formulaire.</li>
+              <li>Intégrez cette URL sur votre site ou partagez-la avec vos prospects.</li>
+            </ol>
+            <div class="final-card">
+              <h3>Votre automatisation est prête.</h3>
+              <p>Vos demandes de contact peuvent maintenant être centralisées automatiquement dans Google Sheets.</p>
+              <a href="/workflows/centraliser-emails.json" download>Télécharger à nouveau le workflow ↓</a>
+            </div>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <a class="brand" href="/">YANNOMATIQ<span>.</span></a>
+      <p>Automatisez l'inutile. Concentrez-vous sur l'essentiel.</p>
+      <a href="/#contact">Besoin d'une automatisation sur mesure ?</a>
+    </footer>
+  </body>
+</html>
+
+<style>
+  :root {
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    color: #29343A;
+    background: #F3F5F4;
+    font-synthesis: none;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+
+  .header {
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e1e6e3;
+    background: #fff;
+  }
+
+  .brand { font-size: 1.15rem; font-weight: 850; letter-spacing: -.06em; }
+  .brand span { color: #4FAE9A; }
+  .back { font-size: .85rem; color: #637078; }
+
+  main { max-width: 1160px; margin: auto; padding: 75px 28px 100px; }
+  .hero { max-width: 760px; margin-bottom: 70px; }
+  .eyebrow, .number { color: #348c7b; font-size: .75rem; font-weight: 800; letter-spacing: .12em; }
+  h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: -.065em; line-height: 1.05; margin: 20px 0; }
+  .hero > p { font-size: 1.1rem; line-height: 1.7; color: #647078; max-width: 650px; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 30px; }
+  .hero-actions span { color: #748087; font-size: .8rem; }
+  .primary { display: inline-block; padding: 15px 21px; border-radius: 7px; color: white; background: #29343A; font-weight: 700; font-size: .85rem; }
+
+  .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 70px; align-items: start; }
+  .sidebar { position: sticky; top: 30px; display: flex; flex-direction: column; gap: 17px; }
+  .sidebar p { font-size: .7rem; font-weight: 800; letter-spacing: .1em; color: #849087; margin: 0 0 8px; }
+  .sidebar a { color: #637078; font-size: .8rem; }
+  .sidebar a:hover { color: #348c7b; }
+
+  .content section { scroll-margin-top: 30px; padding: 0 0 48px; margin-bottom: 48px; border-bottom: 1px solid #dfe5e1; }
+  .content h2 { font-size: 1.75rem; letter-spacing: -.045em; margin: 12px 0 20px; }
+  .content p, .content li { font-size: .95rem; line-height: 1.85; color: #59666c; }
+  .content ul, .content ol { padding-left: 22px; }
+  .content li { padding-left: 5px; margin-bottom: 7px; }
+  .content strong { color: #29343A; }
+  code { padding: 3px 6px; border-radius: 4px; background: #e7ece9; color: #348c7b; font-size: .85em; }
+
+  .notice { margin-top: 25px; padding: 20px 22px; border-left: 3px solid #4FAE9A; background: #e9f1ed; border-radius: 0 7px 7px 0; color: #52635e; font-size: .87rem; line-height: 1.7; }
+  .notice strong { display: block; margin-bottom: 5px; }
+
+  .field-list { border: 1px solid #dfe5e1; border-radius: 8px; overflow: hidden; background: white; }
+  .field-list > div { display: flex; justify-content: space-between; padding: 14px 17px; border-bottom: 1px solid #edf0ee; font-size: .85rem; }
+  .field-list > div:last-child { border: 0; }
+  .required { color: #348c7b; font-size: .75rem; font-weight: 700; }
+  .optional { color: #8a9295; font-size: .75rem; }
+
+  .columns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin: 22px 0; }
+  .columns span { background: white; border: 1px solid #e0e6e2; padding: 12px 15px; border-radius: 5px; font-size: .8rem; font-weight: 650; }
+
+  .final-card { margin-top: 30px; padding: 30px; background: #29343A; color: white; border-radius: 9px; }
+  .final-card h3 { font-size: 1.5rem; margin: 0 0 10px; }
+  .final-card p { color: #d3ddda; }
+  .final-card a { display: inline-block; margin-top: 12px; color: #8dd5c4; font-weight: 700; font-size: .85rem; }
+
+  footer { padding: 35px 7%; background: #29343A; color: white; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
+  footer p, footer > a:last-child { font-size: .78rem; color: #c3cfca; }
+
+  @media (max-width: 760px) {
+    main { padding: 50px 22px 70px; }
+    .layout { grid-template-columns: 1fr; gap: 35px; }
+    .sidebar { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 13px; padding: 20px; background: white; border-radius: 8px; }
+    .sidebar p { grid-column: 1 / -1; }
+    .header { padding: 0 20px; }
+    .back { font-size: .75rem; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>

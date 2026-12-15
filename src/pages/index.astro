@@ -171,9 +171,14 @@ const workflows = [
               <div class="tool-list">
                 {workflow.tools.map((tool) => <span>{tool}</span>)}
               </div>
-              <a class="item-link" href={workflow.url} download>
-                Télécharger gratuitement <span aria-hidden="true">↓</span>
-              </a>
+              <div class="workflow-actions">
+                <a class="item-link" href={workflow.url} download>
+                  Télécharger gratuitement <span aria-hidden="true">↓</span>
+                </a>
+                <a class="item-link" href="/guides/centraliser-emails" target="_blank">
+                  Guide d'installation <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </article>
           ))}
         </div>
