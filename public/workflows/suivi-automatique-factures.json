@@ -1,0 +1,165 @@
+{
+  "name": "Suivi automatique des factures",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "a1b2c3d4-e5f6-47a8-9012-123456789001",
+      "name": "Vérification quotidienne",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Factures",
+          "mode": "name"
+        },
+        "options": {},
+        "operation": "getAll",
+        "returnAll": true
+      },
+      "id": "b2c3d4e5-f6a7-48b9-0123-234567890012",
+      "name": "Lire les factures",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Met à jour le statut des factures sans toucher aux factures payées.\n// Les dates Google Sheets peuvent arriver au format JJ/MM/AAAA,\n// AAAA-MM-JJ ou sous forme de numéro de série Google Sheets.\n\nfunction parseSheetDate(value) {\n  if (value === null || value === undefined || value === '') return null;\n\n  if (typeof value === 'number' && Number.isFinite(value)) {\n    const date = new Date(Date.UTC(1899, 11, 30) + value * 86400000);\n    return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));\n  }\n\n  const raw = String(value).trim();\n  let match = raw.match(/^(\\d{1,2})[\\/.-](\\d{1,2})[\\/.-](\\d{4})$/);\n  if (match) {\n    return new Date(Date.UTC(Number(match[3]), Number(match[2]) - 1, Number(match[1])));\n  }\n\n  match = raw.match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})/);\n  if (match) {\n    return new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));\n  }\n\n  const parsed = new Date(raw);\n  if (Number.isNaN(parsed.getTime())) return null;\n  return new Date(Date.UTC(parsed.getFullYear(), parsed.getMonth(), parsed.getDate()));\n}\n\n// Date du jour en Europe/Paris, sans dépendre de l'heure d'exécution.\nconst parisDate = new Intl.DateTimeFormat('en-CA', {\n  timeZone: 'Europe/Paris',\n  year: 'numeric',\n  month: '2-digit',\n  day: '2-digit',\n}).format(new Date());\n\nconst today = parseSheetDate(parisDate);\nconst output = [];\n\nfor (const item of $input.all()) {\n  const row = item.json;\n  const id = row.ID;\n  const currentStatus = String(row.Statut ?? '').trim().toLowerCase();\n\n  // Une facture payée reste payée. Une ligne sans ID ou sans échéance est ignorée.\n  if (currentStatus === 'payée' || currentStatus === 'payee') continue;\n  if (id === undefined || id === null || String(id).trim() === '') continue;\n\n  const dueDate = parseSheetDate(row['Date échéance']);\n  if (!dueDate) continue;\n\n  const newStatus = dueDate < today ? 'En retard' : 'À payer';\n  const oldStatus = String(row.Statut ?? '').trim();\n\n  // N'envoie à Google Sheets que les lignes dont le statut doit changer.\n  if (oldStatus !== newStatus) {\n    output.push({\n      json: {\n        ID: String(id),\n        Statut: newStatus,\n      },\n    });\n  }\n}\n\nreturn output;\n"
+      },
+      "id": "c3d4e5f6-a7b8-4901-2345-345678900123",
+      "name": "Calculer les statuts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Factures",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $json.ID }}",
+            "Statut": "={{ $json.Statut }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Statut",
+              "displayName": "Statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "d4e5f6a7-b8c9-4012-3456-456789001234",
+      "name": "Mettre à jour le statut",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        900,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Vérification quotidienne": {
+      "main": [
+        [
+          {
+            "node": "Lire les factures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire les factures": {
+      "main": [
+        [
+          {
+            "node": "Calculer les statuts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculer les statuts": {
+      "main": [
+        [
+          {
+            "node": "Mettre à jour le statut",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris"
+  },
+  "versionId": "e5f6a7b8-c9d0-4123-4567-567890123456",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
