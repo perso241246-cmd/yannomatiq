@@ -1,0 +1,318 @@
+
+{
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {
+          "q": "has:attachment"
+        }
+      },
+      "id": "b0fd9248-979c-456a-bc1a-b947acffb73e",
+      "name": "Nouvel email avec pièce jointe",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.2,
+      "position": [-16, 128]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "messageId": "={{ $json.id }}",
+        "simple": false,
+        "options": {
+          "downloadAttachments": true
+        }
+      },
+      "id": "9032ceb6-0859-4eaa-9d47-fd8f6514b11d",
+      "name": "Télécharger les pièces jointes",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [208, 128]
+    },
+    {
+      "parameters": {
+        "jsCode": "const folderId = $('Merge').first().json.folderId;\n\n// Récupérer les pièces jointes originales depuis Gmail\nconst emailItems = $('Télécharger les pièces jointes').all();\n\nconst output = [];\n\nfor (let itemIndex = 0; itemIndex < emailItems.length; itemIndex++) {\n  const item = emailItems[itemIndex];\n  const binaries = item.binary ?? {};\n\n  for (const [binaryKey, binaryFile] of Object.entries(binaries)) {\n    if (!binaryFile) continue;\n\n    output.push({\n      json: {\n        emailId: item.json.id ?? '',\n        subject: item.json.subject ?? '',\n        from: item.json.from ?? '',\n        attachmentName: binaryFile.fileName ?? binaryKey,\n        attachmentMimeType: binaryFile.mimeType ?? '',\n        folderId\n      },\n      binary: {\n        data: binaryFile\n      }\n    });\n  }\n}\n\nreturn output;"
+      },
+      "id": "aa23c56e-ccd0-4ce0-8dce-9214ee984d50",
+      "name": "Préparer chaque fichier",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1776, 128],
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "name": "={{ $binary.data.fileName }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "={{ $json.folderId }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "id": "4ff52b68-7a48-46f9-b513-d26cb77bda6b",
+      "name": "Enregistrer dans Google Drive",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [2000, 128]
+    },
+    {
+      "parameters": {
+        "jsCode": "\nreturn items.map(item => {\n  const rawFrom = item.json.from;\n\n  let clientName = '';\n  let clientEmail = '';\n\n  if (typeof rawFrom === 'string') {\n    const match = rawFrom.match(/^(.*?)\\s*<([^>]+)>$/);\n\n    if (match) {\n      clientName = match[1].replace(/^\"|\"$/g, '').trim();\n      clientEmail = match[2].trim();\n    } else {\n      clientName = rawFrom.trim();\n      clientEmail = rawFrom.trim();\n    }\n  } else if (rawFrom && typeof rawFrom === 'object') {\n    const sender = rawFrom.value?.[0] ?? rawFrom;\n\n    clientName = sender.name ?? '';\n    clientEmail = sender.address ?? sender.email ?? '';\n  }\n\n  clientName = clientName || clientEmail || 'Client inconnu';\n\n  return {\n    json: {\n      ...item.json,\n      clientName,\n      clientEmail\n    },\n    binary: item.binary\n  };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [432, 128],
+      "id": "a2497bfc-7c02-4fc9-b6cc-dbf547254c6b",
+      "name": "Extraire le nom du client"
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "queryString": "={{ $json.clientName }}",
+        "filter": {
+          "whatToSearch": "folders"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [656, 128],
+      "id": "4209e18b-9b3c-45cb-85f2-c27a91c3296a",
+      "name": "Search files and folders",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "fe8042b6-019d-4940-a736-fb20750d6af2",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [880, 128],
+      "id": "6bf7c972-7224-43a0-a1f1-e186f5c524d5",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "name": "={{ $('Extraire le nom du client').first().json.clientName }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "root",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [1104, 224],
+      "id": "7335d5c2-cad7-4929-95d0-547754d690b4",
+      "name": "Créer le dossier client"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5a97747b-941a-4b7a-9da9-cb6d261e844c",
+              "name": "folderId",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [1328, 32],
+      "id": "f23d8d35-bd3a-4989-a7fc-7ccb95d48f36",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5a97747b-941a-4b7a-9da9-cb6d261e844c",
+              "name": "folderId",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [1328, 224],
+      "id": "5e838dab-b54e-4c24-8d5e-639c4fd6485a",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [1552, 128],
+      "id": "555c8e31-3ea3-43d1-a737-4c0db23042e4",
+      "name": "Merge"
+    }
+  ],
+  "connections": {
+    "Nouvel email avec pièce jointe": {
+      "main": [
+        [
+          {
+            "node": "Télécharger les pièces jointes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Télécharger les pièces jointes": {
+      "main": [
+        [
+          {
+            "node": "Extraire le nom du client",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer chaque fichier": {
+      "main": [
+        [
+          {
+            "node": "Enregistrer dans Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraire le nom du client": {
+      "main": [
+        [
+          {
+            "node": "Search files and folders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search files and folders": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Créer le dossier client",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Créer le dossier client": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Préparer chaque fichier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {}
+}
