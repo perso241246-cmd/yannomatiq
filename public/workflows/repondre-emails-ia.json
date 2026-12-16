@@ -1,0 +1,227 @@
+
+{
+  "nodes": [
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        752,
+        64
+      ],
+      "id": "3e1394b8-9ffc-4684-a3bb-29423cc0ac15",
+      "name": "Groq Chat Model"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {
+          "readStatus": "unread"
+        }
+      },
+      "id": "5593de09-c131-4ab1-a294-7292aaecdcbf",
+      "name": "Récupérer l'email",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        -176
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Expéditeur : {{ $json.From }} Objet : {{ $json.Subject }} Contenu du message : {{ $('Récupérer l\\'email').item.json.text || $('Récupérer l\\'email').item.json.snippet }}\nTu es l'assistant email d'une entreprise spécialisée dans l'automatisation des processus professionnels avec n8n et l'intelligence artificielle.\n\nTON OBJECTIF :\nRédiger des réponses professionnelles, naturelles, personnalisées et concises aux emails reçus.\n\nRÈGLES ABSOLUES :\n\n1. Réponds dans la langue utilisée par l'expéditeur.\n2. Adopte un ton professionnel mais humain, sans être excessivement formel.\n3. Ne dépasse généralement pas 120 mots.\n4. Réponds directement à la demande du prospect.\n5. Pose une ou deux questions maximum si des informations sont nécessaires.\n6. Ne propose jamais automatiquement un appel téléphonique.\n7. N'invente JAMAIS :\n   - Des noms ou des coordonnées.\n   - Des tarifs.\n   - Des offres commerciales.\n   - Des garanties.\n   - Des délais.\n   - Des services gratuits.\n   - Des rendez-vous ou des démonstrations.\n8. Ne prétends jamais qu'une pièce jointe existe si elle n'a pas été fournie.\n9. Si une information manque, demande une précision au lieu de l'inventer.\n10. Ne remercie pas excessivement le prospect et évite les formulations commerciales artificielles.\n\nIDENTITÉ :\nTu représentes Yannomatiq, une activité spécialisée dans la conception d'automatisations personnalisées avec n8n.\n\nPOSITIONNEMENT :\nChaque entreprise possède ses propres processus. L'objectif est de concevoir des systèmes adaptés à ses besoins réels plutôt que de proposer systématiquement une solution standardisée.\n\nFORMAT :\n- Commence par une formule de politesse adaptée.\n- Rédige des paragraphes courts.\n- Termine par une formule de politesse simple.\n- Retourne uniquement le corps de l'email.\n- N'ajoute aucun objet, commentaire ou explication.\n",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "system"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "id": "e1412ae2-868e-4bc2-a811-ea91d0f835ce",
+      "name": "Générer le brouillon avec IA",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        672,
+        -176
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ 'Re: ' + ($('Récupérer l\\'email').item.json.subject || 'Sans objet') }}",
+        "message": "={{ $json.text }}",
+        "options": {
+          "threadId": "={{ $('Récupérer l\\'email').item.json.threadId }}"
+        }
+      },
+      "id": "5a5c14a6-aaa6-4972-a13c-6e6d1b015d6b",
+      "name": "Créer le brouillon dans gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1024,
+        -176
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date de réception": "={{ $now.toFormat('dd/MM/yyyy') }}",
+            "Expéditeur": "={{ $('Récupérer l\\'email').item.json.From }}",
+            "Objet de l'email": "={{ $('Récupérer l\\'email').item.json.Subject }}",
+            "Message reçu": "={{ $('Récupérer l\\'email').item.json.snippet }}",
+            "Réponse générée par l'IA": "={{ $('Générer le brouillon avec IA').item.json.text }}",
+            "Statut": "Brouillon généré"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date de réception",
+              "displayName": "Date de réception",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Expéditeur",
+              "displayName": "Expéditeur",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Objet de l'email",
+              "displayName": "Objet de l'email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Message reçu",
+              "displayName": "Message reçu",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Réponse générée par l'IA",
+              "displayName": "Réponse générée par l'IA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Statut",
+              "displayName": "Statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1248,
+        -176
+      ],
+      "id": "b61462d8-f50c-4681-a19e-b0c805a12846",
+      "name": "Enregistrer les informations"
+    }
+  ],
+  "connections": {
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Générer le brouillon avec IA",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Récupérer l'email": {
+      "main": [
+        [
+          {
+            "node": "Générer le brouillon avec IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Générer le brouillon avec IA": {
+      "main": [
+        [
+          {
+            "node": "Créer le brouillon dans gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Créer le brouillon dans gmail": {
+      "main": [
+        [
+          {
+            "node": "Enregistrer les informations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {}
+}

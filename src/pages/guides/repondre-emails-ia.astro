@@ -1,0 +1,236 @@
+
+---
+import Layout from "../../layouts/Layout.astro";
+
+const title = "Répondre automatiquement aux emails avec l’IA";
+const description = "Configurez un workflow n8n qui analyse vos emails et prépare des réponses personnalisées avec l’intelligence artificielle.";
+
+---
+
+<Layout title={title} description={description}>
+  <main class="guide">
+    <a href="/" class="back">← Retour aux workflows</a>
+
+    <header>
+      <span class="category">Communication</span>
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <a href="/workflows/repondre-emails-ia.json" class="download">
+        Télécharger le workflow
+      </a>
+    </header>
+
+    <section>
+      <h2>Présentation</h2>
+      <p>
+        Ce workflow utilise l'intelligence artificielle pour analyser les
+        emails reçus et rédiger automatiquement des réponses adaptées à leur
+        contenu.
+      </p>
+      <p>
+        Les réponses sont enregistrées dans les brouillons Gmail. Elles ne
+        sont jamais envoyées automatiquement : vous gardez le contrôle avant
+        chaque envoi.
+      </p>
+      <p>
+        Les informations des emails et les réponses générées sont également
+        enregistrées dans Google Sheets.
+      </p>
+    </section>
+
+    <section>
+      <h2>1. Prérequis</h2>
+      <p>Avant de commencer, vous devez disposer de :</p>
+      <ul>
+        <li>Une instance n8n.</li>
+        <li>Un compte Gmail.</li>
+        <li>Un compte Google Sheets.</li>
+        <li>Une clé API Groq.</li>
+      </ul>
+      <p>
+        Le modèle utilisé est <strong>openai/gpt-oss-120b</strong>,
+        accessible via Groq.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Importer le workflow</h2>
+      <ol>
+        <li>Téléchargez le fichier JSON avec le bouton en haut de cette page.</li>
+        <li>Ouvrez votre interface n8n.</li>
+        <li>Ouvrez le menu des workflows.</li>
+        <li>Sélectionnez l'option d'importation depuis un fichier.</li>
+        <li>Choisissez le fichier JSON téléchargé.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>3. Connecter Groq</h2>
+      <ol>
+        <li>Ouvrez le node « Groq Chat Model ».</li>
+        <li>Créez ou sélectionnez vos identifiants Groq.</li>
+        <li>Renseignez votre clé API.</li>
+        <li>Conservez le modèle configuré dans le node.</li>
+      </ol>
+      <p>
+        Vous pouvez obtenir une clé API depuis
+        <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">la console Groq</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Connecter Gmail</h2>
+      <p>
+        Deux nodes utilisent Gmail : « Récupérer l'email » et
+        « Créer le brouillon dans gmail ».
+      </p>
+      <ol>
+        <li>Ouvrez le node « Récupérer l'email ».</li>
+        <li>Créez ou sélectionnez vos identifiants Gmail OAuth2.</li>
+        <li>Répétez l'opération sur le node « Créer le brouillon dans gmail ».</li>
+        <li>Utilisez le même compte Gmail pour les deux nodes.</li>
+      </ol>
+      <p>
+        Le déclencheur recherche les emails non lus chaque minute.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Configurer Google Sheets</h2>
+      <ol>
+        <li>Créez une nouvelle feuille Google Sheets.</li>
+        <li>Ajoutez les colonnes suivantes à la première ligne :</li>
+      </ol>
+      <ul>
+        <li>Date de réception</li>
+        <li>Expéditeur</li>
+        <li>Objet de l'email</li>
+        <li>Message reçu</li>
+        <li>Réponse générée par l'IA</li>
+        <li>Statut</li>
+      </ul>
+      <ol start="3">
+        <li>Ouvrez le node « Enregistrer les informations ».</li>
+        <li>Connectez votre compte Google Sheets.</li>
+        <li>Sélectionnez votre document et la feuille correspondante.</li>
+        <li>Vérifiez que les colonnes sont correctement associées.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>6. Tester le workflow</h2>
+      <ol>
+        <li>Enregistrez le workflow dans n8n.</li>
+        <li>Envoyez un email de test à votre compte Gmail.</li>
+        <li>Vérifiez que le workflow détecte cet email.</li>
+        <li>Vérifiez qu'une réponse est générée par l'IA.</li>
+        <li>Ouvrez les brouillons Gmail pour vérifier la réponse.</li>
+        <li>Vérifiez que les informations sont enregistrées dans Google Sheets.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>7. Activer le workflow</h2>
+      <p>
+        Une fois les tests terminés, activez le workflow dans n8n.
+        Il surveillera alors automatiquement les nouveaux emails non lus.
+      </p>
+    </section>
+
+    <section class="warning">
+      <h2>À savoir</h2>
+      <p>
+        Les réponses générées par l'IA sont enregistrées comme brouillons.
+        Vous devez les relire et les envoyer manuellement.
+      </p>
+      <p>
+        Un même email non lu peut être traité plusieurs fois et générer
+        plusieurs brouillons. Pensez à surveiller votre boîte de réception.
+      </p>
+    </section>
+
+    <footer>
+      <a href="/workflows/repondre-emails-ia.json" class="download">
+        Télécharger le workflow
+      </a>
+    </footer>
+  </main>
+
+  <style>
+    .guide {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+      color: var(--text, #fff);
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 36px;
+      color: var(--muted, #aaa);
+      text-decoration: none;
+    }
+
+    header {
+      margin-bottom: 56px;
+    }
+
+    .category {
+      color: var(--muted, #aaa);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.15;
+      margin: 16px 0;
+    }
+
+    header p, section p {
+      line-height: 1.8;
+      color: var(--muted, #aaa);
+    }
+
+    section {
+      margin: 48px 0;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    li {
+      margin: 12px 0;
+      line-height: 1.7;
+      color: var(--muted, #aaa);
+    }
+
+    section a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    .download {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 13px 20px;
+      border: 1px solid currentColor;
+      border-radius: 8px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .warning {
+      padding: 24px;
+      border: 1px solid #555;
+      border-radius: 12px;
+    }
+
+    footer {
+      margin-top: 56px;
+    }
+  </style>
+</Layout>
