@@ -205,9 +205,14 @@ const workflows = [
                 {workflow.tools.map((tool) => <span>{tool}</span>)}
               </div>
               <div class="workflow-actions">
-                <a class="item-link" href={workflow.url} download>
+                <button
+                  class="item-link download-trigger"
+                  type="button"
+                  data-workflow={workflow.url.split("/").pop()?.replace(".json", "")}
+                  data-download-url={workflow.url}
+                >
                   Télécharger gratuitement <span aria-hidden="true">↓</span>
-                </a>
+                </button>
 <a class="item-link" href={workflow.guide} target="_blank" rel="noopener noreferrer">
   Guide d'installation <span aria-hidden="true">↗</span>
 </a>
@@ -241,6 +246,33 @@ const workflows = [
         </div>
       </section>
     </main>
+
+    <dialog class="download-dialog" id="download-dialog" aria-labelledby="download-title">
+      <form class="download-form" id="download-form">
+        <button class="dialog-close" type="button" id="dialog-close" aria-label="Fermer">×</button>
+        <span class="section-kicker">TÉLÉCHARGEMENT GRATUIT</span>
+        <h2 id="download-title">Recevoir le workflow</h2>
+        <p class="dialog-description">Saisis ton adresse e-mail pour accéder au fichier.</p>
+
+        <label class="form-label" for="download-email">Adresse e-mail</label>
+        <input id="download-email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required />
+
+        <label class="consent-option">
+          <input type="checkbox" name="consent" value="true" />
+          <span>J’accepte de recevoir par e-mail les actualités, conseils et offres de Yannomatiq. Je peux me désinscrire à tout moment.</span>
+        </label>
+
+        <p class="privacy-note">
+          Ton adresse est utilisée pour traiter ta demande. L’inscription aux e-mails commerciaux est facultative et n’est pas nécessaire au téléchargement.
+          Pour exercer tes droits sur tes données : <a href="mailto:perso.241246@gmail.com">nous contacter</a>.
+        </p>
+
+        <input type="hidden" name="workflow" id="download-workflow" />
+        <input type="hidden" name="download_url" id="download-url" />
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <button class="button button-primary submit-download" type="submit">Accéder au téléchargement <span aria-hidden="true">↓</span></button>
+      </form>
+    </dialog>
 
 <footer class="footer">
   <div class="footer-brand">
@@ -284,6 +316,60 @@ const workflows = [
 
   <span class="copyright">© {new Date().getFullYear()} Yannomatiq. Tous droits réservés.</span>
 </footer>
+  <script>
+    const downloadDialog = document.querySelector("#download-dialog");
+    const downloadForm = document.querySelector("#download-form");
+    const statusMessage = document.querySelector("#form-status");
+
+    document.querySelectorAll(".download-trigger").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelector("#download-workflow").value = button.dataset.workflow;
+        document.querySelector("#download-url").value = button.dataset.downloadUrl;
+        statusMessage.textContent = "";
+        downloadForm.reset();
+        downloadDialog.showModal();
+        document.querySelector("#download-email").focus();
+      });
+    });
+
+    document.querySelector("#dialog-close").addEventListener("click", () => downloadDialog.close());
+
+    downloadDialog.addEventListener("click", (event) => {
+      if (event.target === downloadDialog) downloadDialog.close();
+    });
+
+    downloadForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const submitButton = downloadForm.querySelector('button[type="submit"]');
+      const formData = new FormData(downloadForm);
+      const payload = new URLSearchParams({
+        email: String(formData.get("email") || "").trim(),
+        workflow: String(formData.get("workflow") || ""),
+        consent: formData.get("consent") === "true" ? "true" : "false",
+        download_url: String(formData.get("download_url") || "")
+      });
+
+      submitButton.disabled = true;
+      statusMessage.textContent = "Préparation du téléchargement…";
+
+      try {
+        const response = await fetch("https://asus-n71jv.tail513037.ts.net/webhook/telechargement-workflow", {
+          method: "POST",
+          body: payload
+        });
+        if (!response.ok) throw new Error("Le serveur a rencontré une erreur.");
+        const result = await response.json();
+        if (!result.success || !result.download_url) {
+          throw new Error(result.message || "Le téléchargement n’a pas pu être préparé.");
+        }
+        window.location.assign(result.download_url);
+      } catch (error) {
+        statusMessage.textContent = error.message || "Une erreur est survenue. Réessaie dans un instant.";
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+  </script>
   </body>
 </html>
 
@@ -763,6 +849,39 @@ const workflows = [
   width: 23px;
   height: 23px;
 }
+  .download-trigger {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+  }
+  .download-dialog {
+    width: min(92vw, 480px);
+    max-width: 480px;
+    padding: 0;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    background: var(--off-white);
+    color: var(--anthracite);
+    box-shadow: 0 24px 80px rgba(0,0,0,.28);
+  }
+  .download-dialog::backdrop { background: rgba(20,29,33,.72); }
+  .download-form { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 34px; }
+  .download-form h2 { margin: 0; font-size: 28px; letter-spacing: -1px; }
+  .dialog-description { margin: 0 0 5px; color: var(--muted); line-height: 1.6; }
+  .dialog-close { position: absolute; top: 12px; right: 16px; border: 0; background: transparent; color: var(--muted); font-size: 28px; cursor: pointer; }
+  .form-label { font-size: .875rem; font-weight: 700; }
+  .download-form input[type="email"] { width: 100%; padding: 13px 14px; border: 1px solid var(--border-light); border-radius: 5px; background: #fff; color: var(--anthracite); font: inherit; }
+  .consent-option { display: flex; align-items: flex-start; gap: 10px; color: var(--muted); font-size: .8125rem; line-height: 1.6; }
+  .consent-option input { margin-top: 3px; flex: 0 0 auto; }
+  .privacy-note { margin: 0; color: var(--muted); font-size: .75rem; line-height: 1.6; }
+  .privacy-note a { color: var(--turquoise-ink); text-decoration: underline; }
+  .form-status { min-height: 1.2em; margin: 0; color: #9b4b28; font-size: .8125rem; }
+  .submit-download { width: 100%; border: 0; cursor: pointer; font: inherit; }
+  .submit-download:disabled { opacity: .6; cursor: wait; }
+
   /* Tablette et mobile */
   @media (max-width: 900px) {
     .header { flex-wrap: wrap; padding: 17px 6%; }
