@@ -257,6 +257,11 @@ const workflows = [
         <label class="form-label" for="download-email">Adresse e-mail</label>
         <input id="download-email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required />
 
+        <div class="honeypot-field" aria-hidden="true">
+          <label for="download-website">Ne pas remplir ce champ</label>
+          <input id="download-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
         <label class="consent-option">
           <input type="checkbox" name="consent" value="true" />
           <span>J’accepte de recevoir par e-mail les actualités, conseils et offres de Yannomatiq. Je peux me désinscrire à tout moment.</span>
@@ -346,6 +351,7 @@ const workflows = [
         email: String(formData.get("email") || "").trim(),
         workflow: String(formData.get("workflow") || ""),
         consent: formData.get("consent") === "true" ? "true" : "false",
+        website: String(formData.get("website") || "").trim(),
         download_url: String(formData.get("download_url") || "")
       });
 
@@ -895,6 +901,14 @@ downloadDialog.close();
   .consent-option input { margin-top: 3px; flex: 0 0 auto; }
   .privacy-note { margin: 0; color: var(--muted); font-size: .75rem; line-height: 1.6; }
   .privacy-note a { color: var(--turquoise-ink); text-decoration: underline; }
+  .honeypot-field {
+    position: absolute !important;
+    left: -10000px !important;
+    top: auto !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+  }
   .form-status { min-height: 1.2em; margin: 0; color: #9b4b28; font-size: .8125rem; }
   .submit-download { width: 100%; border: 0; cursor: pointer; font: inherit; }
   .submit-download:disabled { opacity: .6; cursor: wait; }
