@@ -363,11 +363,17 @@ const workflows = [
           method: "POST",
           body: payload
         });
-        if (!response.ok) throw new Error("Le serveur a rencontré une erreur.");
-        const result = await response.json();
-        if (!result.success || !result.download_url) {
-          throw new Error(result.message || "Le téléchargement n’a pas pu être préparé.");
-        }
+      const result = await response.json();
+
+if (!response.ok) {
+  throw new Error(
+    result.message || "Le serveur a rencontré une erreur."
+  );
+}
+
+if (!result.success || !result.download_url) {
+  throw new Error(result.message || "Le téléchargement n’a pas pu être préparé.");
+}
 const fileResponse = await fetch(result.download_url);
 
 if (!fileResponse.ok) {
