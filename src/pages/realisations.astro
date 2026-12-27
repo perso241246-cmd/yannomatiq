@@ -1,0 +1,339 @@
+---
+const title = "Réception intelligente des demandes | Yannomatiq";
+const description =
+  "Étude de cas d'un workflow n8n conçu par Yannomatiq pour centraliser, analyser et suivre les demandes entrantes.";
+
+const features = [
+  {
+    number: "01",
+    title: "Réception multicanale",
+    text: "Les demandes arrivent depuis Gmail ou un formulaire connecté au site. Chaque source rejoint un parcours de traitement adapté.",
+    tag: "Gmail · Webhook",
+  },
+  {
+    number: "02",
+    title: "Normalisation et contrôle",
+    text: "Les informations sont structurées, les données essentielles vérifiées et les demandes similaires repérées avant leur traitement.",
+    tag: "Validation · Anti-doublons",
+  },
+  {
+    number: "03",
+    title: "Analyse assistée par IA",
+    text: "Le message est analysé pour en extraire les éléments utiles et préparer une proposition de réponse adaptée.",
+    tag: "IA · Qualification",
+  },
+  {
+    number: "04",
+    title: "Brouillons et suivi",
+    text: "Les propositions sont créées dans Gmail sous forme de brouillons. Le système suit ensuite les statuts et prépare les relances nécessaires.",
+    tag: "Gmail · Suivi · Relances",
+  },
+];
+
+const tools = ["n8n", "Gmail", "Google Sheets", "Webhook", "IA"];
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#29343A" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Yannomatiq, accueil">
+        <span class="brand-mark">Y.</span>
+        <span>Yannomatiq</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="/#workflows">Workflows</a>
+        <a class="active" href="/realisations" aria-current="page">Réalisations</a>
+        <a href="/#apropos">À propos</a>
+        <a class="nav-cta" href="/#contact">Parlons de votre projet <span>↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <a class="back-link" href="/">← Retour à l'accueil</a>
+          <div class="eyebrow"><span class="pulse"></span> ÉTUDE DE CAS · AUTOMATISATION N8N</div>
+          <h1>Réception intelligente <span>des demandes.</span></h1>
+          <p class="hero-lead">
+            Un système conçu pour centraliser les demandes entrantes, assister leur traitement
+            et garder une vue claire sur chaque échange.
+          </p>
+          <div class="hero-tags">
+            {tools.map((tool) => <span>{tool}</span>)}
+          </div>
+          <a class="primary-button" href="#fonctionnement">Découvrir le fonctionnement <span>↓</span></a>
+        </div>
+
+        <div class="hero-visual" aria-label="Schéma simplifié du workflow de réception des demandes">
+          <div class="visual-top"><span>YANNOMATIQ / WORKFLOW 001</span><span class="visual-status"><i></i> CONÇU & TESTÉ</span></div>
+          <div class="sources">
+            <div class="source"><span class="source-icon">✉</span><span><b>Gmail</b><small>Nouvel e-mail</small></span></div>
+            <div class="source"><span class="source-icon">↗</span><span><b>Formulaire</b><small>Demande web</small></span></div>
+          </div>
+          <div class="merge-line"><span></span><span></span></div>
+          <div class="engine">
+            <div class="engine-icon">n8n</div>
+            <div><b>Traitement automatisé</b><small>Normaliser · Vérifier · Orienter</small></div>
+            <span class="engine-arrow">→</span>
+          </div>
+          <div class="branches">
+            <div class="branch"><span class="branch-dot teal"></span><b>Analyse IA</b><small>Comprendre la demande</small></div>
+            <div class="branch"><span class="branch-dot orange"></span><b>Centralisation</b><small>Google Sheets</small></div>
+          </div>
+          <div class="result">
+            <span class="result-check">✓</span>
+            <div><b>Brouillon Gmail préparé</b><small>Réponse à vérifier avant envoi</small></div>
+          </div>
+          <div class="visual-foot"><span>Architecture simplifiée</span><span>YANNOMATIQ — AUTOMATISEZ L'INUTILE</span></div>
+        </div>
+      </section>
+
+      <section class="project-facts" aria-label="Informations sur le projet">
+        <div><span class="fact-label">TYPE DE PROJET</span><b>Réalisation indépendante</b></div>
+        <div><span class="fact-label">OBJECTIF</span><b>Gestion des demandes entrantes</b></div>
+        <div><span class="fact-label">ORCHESTRATION</span><b>n8n</b></div>
+        <div><span class="fact-label">STATUT</span><b><span class="status-dot"></span> Fonctionnel et testé</b></div>
+      </section>
+
+      <section class="intro section" id="fonctionnement">
+        <div class="section-label">01 / LE CONTEXTE</div>
+        <div class="intro-content">
+          <h2>Ne plus laisser les demandes se perdre entre les outils.</h2>
+          <p>
+            Quand les demandes arrivent par plusieurs canaux, leur suivi peut vite devenir
+            dispersé : recopier les informations, retrouver les échanges, préparer les réponses
+            et penser aux relances.
+          </p>
+          <p>
+            Ce workflow rassemble ces étapes dans un processus structuré. Il automatise les
+            tâches répétitives tout en conservant une validation humaine avant l'envoi des réponses.
+          </p>
+        </div>
+      </section>
+
+      <section class="features section">
+        <div class="section-heading">
+          <div class="section-label">02 / LE FONCTIONNEMENT</div>
+          <h2>Un parcours en quatre étapes.</h2>
+          <p>De la réception du message jusqu'au suivi de l'échange.</p>
+        </div>
+        <div class="feature-list">
+          {features.map((feature) => (
+            <article class="feature">
+              <span class="feature-number">{feature.number}</span>
+              <div class="feature-body">
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+                <span class="feature-tag">{feature.tag}</span>
+              </div>
+              <span class="feature-arrow">↗</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="architecture section">
+        <div class="section-label">03 / ARCHITECTURE TECHNIQUE</div>
+        <div class="architecture-grid">
+          <div>
+            <h2>Des outils reliés dans un seul processus.</h2>
+            <p>
+              n8n coordonne les déclencheurs, les traitements, les échanges avec les services
+              connectés et les vérifications planifiées. Google Sheets sert de support de
+              centralisation et de suivi.
+            </p>
+          </div>
+          <div class="stack">
+            <div><span class="stack-icon n8n">n8n</span><span><b>Orchestration</b><small>Déclencheurs, conditions et traitements</small></span></div>
+            <div><span class="stack-icon gmail">G</span><span><b>Gmail</b><small>Réception et préparation des brouillons</small></span></div>
+            <div><span class="stack-icon sheets">▦</span><span><b>Google Sheets</b><small>Centralisation et états des demandes</small></span></div>
+            <div><span class="stack-icon ai">✳</span><span><b>Intelligence artificielle</b><small>Analyse et aide à la rédaction</small></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="result-section">
+        <div class="result-copy">
+          <div class="section-label">04 / CE QUE LE SYSTÈME APPORTE</div>
+          <h2>Moins de gestion manuelle. Plus de visibilité.</h2>
+          <p>
+            Les demandes sont regroupées et leur traitement est mieux structuré. Les réponses
+            peuvent être préparées plus rapidement, tandis que le suivi et les relances ne reposent
+            plus uniquement sur des vérifications manuelles.
+          </p>
+        </div>
+        <div class="result-points">
+          <div><span>✓</span> Un point de centralisation pour les demandes</div>
+          <div><span>✓</span> Des informations structurées et suivies</div>
+          <div><span>✓</span> Une assistance IA pour préparer les réponses</div>
+          <div><span>✓</span> Une validation humaine avant l'envoi</div>
+        </div>
+      </section>
+
+      <section class="transparency">
+        <div class="transparency-mark">i</div>
+        <div>
+          <b>À propos de cette réalisation</b>
+          <p>
+            Ce workflow est une réalisation indépendante de Yannomatiq, fonctionnelle et testée.
+            Il n'est pas présenté comme un déploiement réalisé chez un client. Les gains de temps
+            et résultats chiffrés n'ont pas été mesurés dans un contexte client.
+          </p>
+        </div>
+      </section>
+
+      <section class="contact">
+        <div class="contact-kicker">UN PROCESSUS À AUTOMATISER ?</div>
+        <h2>Votre activité a ses propres contraintes.<br /><span>Construisons le bon workflow.</span></h2>
+        <p>Décrivons votre besoin et voyons comment simplifier les tâches qui vous prennent du temps.</p>
+        <a class="contact-button" href="mailto:perso.241246@gmail.com?subject=Projet%20d%27automatisation">
+          Présenter mon projet <span>↗</span>
+        </a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand" href="/"><span class="brand-mark">Y.</span><span>Yannomatiq</span></a>
+      <p>Automatisez l'inutile. Libérez votre temps.</p>
+      <span>© {new Date().getFullYear()} Yannomatiq</span>
+    </footer>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(html) { scroll-behavior: smooth; background: #f3f5f4; }
+  :global(body) { margin: 0; color: #29343a; background: #f3f5f4; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
+  :global(a) { color: inherit; text-decoration: none; }
+  .site-header { height: 78px; padding: 0 max(5vw, calc((100vw - 1200px)/2)); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e0e6e3; background: rgba(243,245,244,.94); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 750; letter-spacing: -.04em; }
+  .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #29343a; color: white; font-size: 15px; }
+  nav { display: flex; align-items: center; gap: 30px; font-size: 13px; font-weight: 600; color: #65716f; }
+  nav a:hover, nav a.active { color: #29343a; }
+  nav a.active { box-shadow: inset 0 -2px #4fae9a; padding: 29px 0 26px; }
+  nav .nav-cta { padding: 11px 15px; border-radius: 7px; color: white; background: #29343a; }
+  nav .nav-cta:hover { color: white; background: #3c4b50; }
+  .hero { display: grid; grid-template-columns: 1fr 1.02fr; gap: 6vw; align-items: center; max-width: 1200px; margin: auto; padding: 92px 28px 78px; }
+  .back-link { display: inline-block; margin-bottom: 32px; color: #77827f; font-size: 12px; font-weight: 600; }
+  .back-link:hover { color: #29343a; }
+  .eyebrow, .section-label, .contact-kicker { color: #4a8f80; font-size: 10px; font-weight: 800; letter-spacing: .15em; }
+  .eyebrow { display: flex; align-items: center; gap: 9px; margin-bottom: 20px; }
+  .pulse, .status-dot { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: #4fae9a; }
+  h1 { max-width: 580px; margin: 0; font-size: clamp(42px, 5.2vw, 68px); line-height: 1.03; letter-spacing: -.065em; font-weight: 760; }
+  h1 span, .contact h2 span { color: #4fae9a; }
+  .hero-lead { max-width: 510px; margin: 24px 0 25px; color: #687571; font-size: 16px; line-height: 1.8; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 30px; }
+  .hero-tags span { padding: 6px 10px; border: 1px solid #dce4e0; border-radius: 5px; color: #596662; font-size: 10px; font-weight: 650; }
+  .primary-button, .contact-button { display: inline-flex; align-items: center; gap: 22px; padding: 14px 18px; border-radius: 6px; background: #29343a; color: white; font-size: 12px; font-weight: 700; transition: transform .2s, background .2s; }
+  .primary-button:hover, .contact-button:hover { transform: translateY(-2px); background: #405158; }
+  .hero-visual { position: relative; overflow: hidden; padding: 22px; border: 1px solid #3c4c51; border-radius: 13px; color: white; background: radial-gradient(ellipse at 70% 0%, #3b5555 0%, transparent 48%), #202a2f; box-shadow: 0 24px 70px #29343a20; }
+  .visual-top, .visual-foot { display: flex; justify-content: space-between; gap: 10px; color: #9eaeaa; font-size: 8px; font-weight: 750; letter-spacing: .12em; }
+  .visual-status { color: #8dd1bd; }
+  .visual-status i { display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: #4fae9a; }
+  .sources { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 30px 12px 0; }
+  .source { display: flex; align-items: center; gap: 10px; padding: 13px; border: 1px solid #46565a; border-radius: 8px; background: #2a373b; }
+  .source-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; background: #3d4d50; color: #8fd0bd; font-size: 15px; }
+  .source b, .source small, .engine b, .engine small, .branch b, .branch small, .result b, .result small { display: block; }
+  .source b, .engine b, .branch b, .result b { font-size: 11px; }
+  .source small, .engine small, .branch small, .result small { margin-top: 2px; color: #a4b1ad; font-size: 9px; }
+  .merge-line { position: relative; width: 50%; height: 27px; margin: auto; border-right: 1px solid #58716d; border-bottom: 1px solid #58716d; border-left: 1px solid #58716d; }
+  .merge-line span:first-child, .merge-line span:last-child { position: absolute; top: -1px; width: 5px; height: 5px; border-radius: 50%; background: #4fae9a; }
+  .merge-line span:first-child { left: -3px; } .merge-line span:last-child { right: -3px; }
+  .engine { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid #4fae9a80; border-radius: 8px; background: #314541; }
+  .engine-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: #4fae9a; color: #1d302d; font-size: 12px; font-weight: 900; }
+  .engine-arrow { margin-left: auto; color: #8fd0bd; }
+  .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .branch { padding: 12px; border: 1px solid #435256; border-radius: 7px; background: #283438; }
+  .branch-dot { display: block; width: 6px; height: 6px; margin-bottom: 8px; border-radius: 50%; }
+  .teal { background: #4fae9a; } .orange { background: #e5a052; }
+  .result { display: flex; align-items: center; gap: 11px; padding: 13px; border-radius: 7px; background: #f3f5f4; color: #29343a; }
+  .result small { color: #687571; }
+  .result-check { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: #dcefe9; color: #348a76; font-weight: 800; }
+  .visual-foot { margin-top: 20px; font-size: 7px; }
+  .project-facts { display: grid; grid-template-columns: repeat(4,1fr); max-width: 1144px; margin: 0 auto; padding: 25px 0; border-top: 1px solid #dce4e0; border-bottom: 1px solid #dce4e0; }
+  .project-facts > div { display: grid; gap: 5px; padding: 0 22px; border-right: 1px solid #dce4e0; }
+  .project-facts > div:last-child { border: 0; }
+  .fact-label { color: #89938f; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
+  .project-facts b { font-size: 11px; font-weight: 700; }
+  .project-facts .status-dot { margin-right: 6px; }
+  .section { max-width: 1120px; margin: auto; padding: 105px 28px; }
+  .intro { display: grid; grid-template-columns: .65fr 1.35fr; gap: 7vw; }
+  .intro-content h2, .section-heading h2, .architecture h2, .result-copy h2 { margin: 0 0 20px; font-size: clamp(30px, 3.5vw, 43px); line-height: 1.12; letter-spacing: -.05em; }
+  .intro-content p, .section-heading p, .architecture p, .result-copy p { max-width: 690px; color: #697671; font-size: 14px; line-height: 1.9; }
+  .section-heading { max-width: 580px; margin-bottom: 35px; }
+  .section-heading h2 { margin-top: 15px; }
+  .feature-list { border-top: 1px solid #dce4e0; }
+  .feature { display: grid; grid-template-columns: 75px 1fr 30px; gap: 15px; padding: 27px 8px; border-bottom: 1px solid #dce4e0; }
+  .feature-number { color: #4fae9a; font-size: 12px; font-weight: 800; }
+  .feature h3 { margin: 0 0 8px; font-size: 19px; letter-spacing: -.03em; }
+  .feature p { max-width: 700px; margin: 0 0 12px; color: #697671; font-size: 13px; line-height: 1.8; }
+  .feature-tag { color: #4b8c7e; font-size: 9px; font-weight: 750; letter-spacing: .04em; }
+  .feature-arrow { justify-self: end; color: #a0aaa6; }
+  .architecture { max-width: none; padding-right: max(5vw, calc((100vw - 1120px)/2)); padding-left: max(5vw, calc((100vw - 1120px)/2)); background: #e9eeeb; }
+  .architecture-grid { display: grid; grid-template-columns: 1fr .85fr; gap: 9vw; align-items: center; margin-top: 25px; }
+  .stack { display: grid; gap: 9px; }
+  .stack > div { display: flex; align-items: center; gap: 13px; padding: 13px; border: 1px solid #d7e0db; border-radius: 8px; background: #f7f8f7; }
+  .stack-icon { display: grid; place-items: center; flex: 0 0 34px; height: 34px; border-radius: 8px; font-size: 12px; font-weight: 850; }
+  .n8n { background: #29343a; color: white; } .gmail { background: #fbe9e5; color: #c85c4a; } .sheets { background: #e2f0e8; color: #39815f; } .ai { background: #f8ead9; color: #b47736; }
+  .stack b, .stack small { display: block; } .stack b { font-size: 11px; } .stack small { margin-top: 2px; color: #79847f; font-size: 9px; }
+  .result-section { display: grid; grid-template-columns: 1fr .9fr; gap: 8vw; align-items: center; max-width: 1120px; margin: auto; padding: 100px 28px; }
+  .result-copy h2 { margin-top: 15px; }
+  .result-points { display: grid; gap: 0; border-top: 1px solid #dce4e0; }
+  .result-points div { display: flex; align-items: center; gap: 12px; padding: 15px 0; border-bottom: 1px solid #dce4e0; color: #4e5b57; font-size: 12px; }
+  .result-points span { color: #4fae9a; font-weight: 900; }
+  .transparency { display: flex; gap: 14px; max-width: 1064px; margin: 0 auto 95px; padding: 20px; border: 1px solid #dce4e0; border-radius: 8px; background: #edf1ef; }
+  .transparency-mark { display: grid; place-items: center; flex: 0 0 25px; height: 25px; border-radius: 50%; background: #d8e9e3; color: #397f6d; font-weight: 800; }
+  .transparency b { font-size: 11px; } .transparency p { margin: 4px 0 0; color: #6d7974; font-size: 11px; line-height: 1.7; }
+  .contact { padding: 78px 25px; text-align: center; background: #29343a; color: white; }
+  .contact-kicker { color: #80c9b5; }
+  .contact h2 { margin: 17px 0 14px; font-size: clamp(30px, 4vw, 47px); line-height: 1.12; letter-spacing: -.05em; }
+  .contact p { margin: 0 auto 25px; color: #c0cbc7; font-size: 13px; }
+  .contact-button { background: #4fae9a; color: #172a26; }
+  .contact-button:hover { background: #75c4b1; color: #172a26; }
+  .footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 25px max(5vw, calc((100vw - 1200px)/2)); color: #7b8782; font-size: 10px; }
+  .footer p { margin: 0; }
+  .footer .brand { color: #29343a; font-size: 13px; }
+  .footer .brand-mark { width: 27px; height: 27px; font-size: 12px; }
+  @media (max-width: 850px) {
+    .hero { grid-template-columns: 1fr; gap: 45px; padding-top: 55px; }
+    .hero-visual { max-width: 620px; width: 100%; margin: auto; }
+    .project-facts { margin: 0 25px; grid-template-columns: repeat(2,1fr); row-gap: 22px; }
+    .project-facts > div:nth-child(2) { border: 0; }
+    .architecture-grid, .result-section { grid-template-columns: 1fr; gap: 30px; }
+    .intro { grid-template-columns: 1fr; gap: 20px; }
+    .transparency { margin-right: 25px; margin-left: 25px; }
+  }
+  @media (max-width: 560px) {
+    .site-header { height: auto; min-height: 70px; padding: 15px 20px; align-items: flex-start; }
+    nav { justify-content: flex-end; flex-wrap: wrap; gap: 10px 15px; max-width: 230px; font-size: 10px; }
+    nav a.active { padding: 0 0 4px; }
+    nav .nav-cta { padding: 7px 9px; }
+    .hero { padding: 40px 20px 55px; }
+    .hero-visual { padding: 15px; }
+    .source { padding: 9px; gap: 7px; }
+    .source b { font-size: 9px; } .source small { font-size: 8px; }
+    .section { padding: 70px 20px; }
+    .project-facts { margin: 0 20px; }
+    .project-facts > div { padding: 0 10px; }
+    .project-facts b { font-size: 9px; }
+    .feature { grid-template-columns: 34px 1fr 15px; gap: 8px; padding: 22px 0; }
+    .feature h3 { font-size: 16px; }
+    .result-section { padding: 70px 20px; }
+    .transparency { margin: 0 20px 65px; padding: 15px; }
+    .contact { padding: 65px 20px; }
+    .footer { flex-wrap: wrap; padding: 22px 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { :global(html) { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+</style>
