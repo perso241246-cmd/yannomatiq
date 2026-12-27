@@ -182,6 +182,37 @@ const tools = ["n8n", "Gmail", "Google Sheets", "Webhook", "IA"];
         </div>
       </section>
 
+
+      <section class="offer section" id="expertises">
+        <div class="section-label">05 / LES AUTOMATISATIONS POSSIBLES</div>
+        <div class="offer-heading">
+          <h2>Des automatisations pensées autour de votre activité.</h2>
+          <p>Chaque workflow part d'un besoin concret, de vos outils existants et de votre façon de travailler. Voici quelques domaines dans lesquels Yannomatiq peut intervenir.</p>
+        </div>
+        <div class="offer-grid">
+          <article><span>01</span><h3>Demandes et prospects</h3><p>Centraliser les demandes, qualifier les contacts, organiser les informations et préparer les réponses.</p></article>
+          <article><span>02</span><h3>Suivi commercial</h3><p>Structurer le suivi des opportunités, les rappels et les relances, sans perdre la validation humaine.</p></article>
+          <article><span>03</span><h3>Tâches administratives</h3><p>Réduire les saisies répétitives, synchroniser les données et automatiser les étapes récurrentes.</p></article>
+          <article><span>04</span><h3>Connexion entre outils</h3><p>Faire circuler les bonnes informations entre formulaires, CRM, messagerie, tableurs et applications métier.</p></article>
+          <article><span>05</span><h3>Intégration de l'IA</h3><p>Ajouter de l'analyse, de la classification ou une aide à la rédaction dans un processus maîtrisé.</p></article>
+          <article><span>06</span><h3>Workflows sur mesure</h3><p>Concevoir un enchaînement adapté à vos contraintes plutôt que vous imposer une solution standard.</p></article>
+        </div>
+      </section>
+
+      <section class="collaboration">
+        <div class="collab-copy">
+          <div class="section-label">06 / COLLABORATION AGENCES & FREELANCES</div>
+          <h2>Un renfort technique pour vos projets clients.</h2>
+          <p>Vous accompagnez des entreprises sur leur site web, leur marketing, leur CRM ou leurs outils numériques ? Yannomatiq peut intervenir en complément de vos prestations pour concevoir la partie automatisation.</p>
+        </div>
+        <div class="collab-points">
+          <div><span>↗</span><p><b>Renfort n8n</b><small>Conception et mise en place de workflows pour vos clients.</small></p></div>
+          <div><span>↗</span><p><b>Partenaire technique</b><small>Intervention ponctuelle ou collaboration selon le projet.</small></p></div>
+          <div><span>↗</span><p><b>Prestation complémentaire</b><small>Associer votre expertise métier ou digitale à une automatisation sur mesure.</small></p></div>
+          <div><span>↗</span><p><b>Échange transparent</b><small>Périmètre, fonctionnement et responsabilités définis avant chaque intervention.</small></p></div>
+        </div>
+      </section>
+
       <section class="transparency">
         <div class="transparency-mark">i</div>
         <div>
@@ -336,4 +367,34 @@ const tools = ["n8n", "Gmail", "Google Sheets", "Webhook", "IA"];
     .footer { flex-wrap: wrap; padding: 22px 20px; }
   }
   @media (prefers-reduced-motion: reduce) { :global(html) { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+
+  .offer { padding-top: 85px; padding-bottom: 95px; }
+  .offer-heading { display: grid; grid-template-columns: 1fr .8fr; gap: 7vw; align-items: end; margin: 18px 0 35px; }
+  .offer-heading h2, .collab-copy h2 { max-width: 620px; margin: 0; font-size: clamp(30px, 3.5vw, 43px); line-height: 1.12; letter-spacing: -.05em; }
+  .offer-heading p, .collab-copy > p { margin: 0; color: #697671; font-size: 13px; line-height: 1.9; }
+  .offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #dce4e0; border-left: 1px solid #dce4e0; }
+  .offer-grid article { min-height: 190px; padding: 23px; border-right: 1px solid #dce4e0; border-bottom: 1px solid #dce4e0; }
+  .offer-grid article > span { color: #4fae9a; font-size: 10px; font-weight: 850; }
+  .offer-grid h3 { margin: 17px 0 7px; font-size: 15px; letter-spacing: -.02em; }
+  .offer-grid p { margin: 0; color: #697671; font-size: 11px; line-height: 1.8; }
+  .collaboration { display: grid; grid-template-columns: 1fr .9fr; gap: 8vw; align-items: center; padding: 85px max(5vw, calc((100vw - 1120px)/2)); background: #e9eeeb; }
+  .collab-copy h2 { margin: 17px 0; }
+  .collab-points { display: grid; }
+  .collab-points > div { display: flex; gap: 13px; align-items: flex-start; padding: 15px 0; border-bottom: 1px solid #d3ddd7; }
+  .collab-points > div:first-child { border-top: 1px solid #d3ddd7; }
+  .collab-points > div > span { color: #4fae9a; font-size: 17px; }
+  .collab-points p { margin: 0; }
+  .collab-points b, .collab-points small { display: block; }
+  .collab-points b { font-size: 12px; }
+  .collab-points small { margin-top: 3px; color: #697671; font-size: 10px; line-height: 1.7; }
+  @media (max-width: 850px) {
+    .offer-heading, .collaboration { grid-template-columns: 1fr; gap: 25px; }
+    .offer-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .offer-grid { grid-template-columns: 1fr; }
+    .offer-grid article { min-height: auto; padding: 19px; }
+    .collaboration { padding: 65px 20px; }
+  }
+
 </style>
