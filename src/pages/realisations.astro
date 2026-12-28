@@ -1,36 +1,19 @@
 ---
-const title = "Réception intelligente des demandes | Yannomatiq";
+const title = "Yannomatiq | Automatisation sur mesure avec n8n";
 const description =
-  "Étude de cas d'un workflow n8n conçu par Yannomatiq pour centraliser, analyser et suivre les demandes entrantes.";
+  "Yannomatiq conçoit des automatisations n8n sur mesure pour les agences, freelances, consultants et PME : demandes entrantes, connexion d'outils, IA et suivi.";
 
 const features = [
-  {
-    number: "01",
-    title: "Réception multicanale",
-    text: "Les demandes arrivent depuis Gmail ou un formulaire connecté au site. Chaque source rejoint un parcours de traitement adapté.",
-    tag: "Gmail · Webhook",
-  },
-  {
-    number: "02",
-    title: "Normalisation et contrôle",
-    text: "Les informations sont structurées, les données essentielles vérifiées et les demandes similaires repérées avant leur traitement.",
-    tag: "Validation · Anti-doublons",
-  },
-  {
-    number: "03",
-    title: "Analyse assistée par IA",
-    text: "Le message est analysé pour en extraire les éléments utiles et préparer une proposition de réponse adaptée.",
-    tag: "IA · Qualification",
-  },
-  {
-    number: "04",
-    title: "Brouillons et suivi",
-    text: "Les propositions sont créées dans Gmail sous forme de brouillons. Le système suit ensuite les statuts et prépare les relances nécessaires.",
-    tag: "Gmail · Suivi · Relances",
-  },
+  { number: "01", title: "Recevoir", text: "Les demandes arrivent depuis Gmail ou un formulaire web connecté par webhook.", tag: "Gmail · Webhook HTTP" },
+  { number: "02", title: "Normaliser", text: "Les champs issus des différentes entrées sont réunis dans un format commun.", tag: "Données structurées" },
+  { number: "03", title: "Vérifier", text: "Les données sont contrôlées : validité, rejeu et détection des doublons.", tag: "Contrôles · Anti-doublons" },
+  { number: "04", title: "Centraliser", text: "La demande et son statut sont enregistrés dans Google Sheets.", tag: "Google Sheets" },
+  { number: "05", title: "Analyser", text: "L'IA qualifie la demande, la résume, identifie les informations manquantes et propose des contenus.", tag: "IA · Groq" },
+  { number: "06", title: "Préparer", text: "Une proposition de réponse est créée dans Gmail sous forme de brouillon, sans envoi automatique.", tag: "Brouillon Gmail" },
+  { number: "07", title: "Suivre", text: "Le workflow contrôle l'envoi, les réponses et l'échéance éventuelle d'une relance.", tag: "Suivi · Vérifications planifiées" },
 ];
 
-const tools = ["n8n", "Gmail", "Google Sheets", "Webhook", "IA"];
+const tools = ["n8n", "Gmail", "Google Sheets", "Webhook", "Groq"];
 ---
 
 <!doctype html>
@@ -64,16 +47,16 @@ const tools = ["n8n", "Gmail", "Google Sheets", "Webhook", "IA"];
       <section class="hero">
         <div class="hero-copy">
           <a class="back-link" href="/">← Retour à l'accueil</a>
-          <div class="eyebrow"><span class="pulse"></span> ÉTUDE DE CAS · AUTOMATISATION N8N</div>
-          <h1>Réception intelligente <span>des demandes.</span></h1>
+          <div class="eyebrow"><span class="pulse"></span> AUTOMATISATION SUR MESURE · N8N</div>
+          <h1>Automatisez <span>l’inutile.</span></h1>
           <p class="hero-lead">
-            Un système conçu pour centraliser les demandes entrantes, assister leur traitement
-            et garder une vue claire sur chaque échange.
+            Libérez votre temps grâce à des automatisations conçues pour vos processus métier.
+            Yannomatiq relie vos outils, structure les informations et prend en charge les étapes répétitives.
           </p>
           <div class="hero-tags">
             {tools.map((tool) => <span>{tool}</span>)}
           </div>
-          <a class="primary-button" href="#fonctionnement">Découvrir le fonctionnement <span>↓</span></a>
+          <a class="primary-button" href="#fonctionnement">Voir une réalisation concrète <span>↓</span></a>
         </div>
 
         <div class="hero-visual" aria-label="Schéma simplifié du workflow de réception des demandes">
@@ -101,33 +84,32 @@ const tools = ["n8n", "Gmail", "Google Sheets", "Webhook", "IA"];
       </section>
 
       <section class="project-facts" aria-label="Informations sur le projet">
-        <div><span class="fact-label">TYPE DE PROJET</span><b>Réalisation indépendante</b></div>
-        <div><span class="fact-label">OBJECTIF</span><b>Gestion des demandes entrantes</b></div>
+        <div><span class="fact-label">POUR QUI ?</span><b>Agences · Freelances · PME</b></div>
+        <div><span class="fact-label">EXPERTISE</span><b>Automatisation sur mesure</b></div>
         <div><span class="fact-label">ORCHESTRATION</span><b>n8n</b></div>
-        <div><span class="fact-label">STATUT</span><b><span class="status-dot"></span> Fonctionnel et testé</b></div>
+        <div><span class="fact-label">RÉALISATION</span><b><span class="status-dot"></span> Workflow testé</b></div>
       </section>
 
       <section class="intro section" id="fonctionnement">
-        <div class="section-label">01 / LE CONTEXTE</div>
+        <div class="section-label">CE QUE FAIT YANNOMATIQ</div>
         <div class="intro-content">
-          <h2>Ne plus laisser les demandes se perdre entre les outils.</h2>
+          <h2>Des processus plus fluides, sans ajouter de complexité.</h2>
           <p>
-            Quand les demandes arrivent par plusieurs canaux, leur suivi peut vite devenir
-            dispersé : recopier les informations, retrouver les échanges, préparer les réponses
-            et penser aux relances.
+            Yannomatiq conçoit des automatisations sur mesure avec n8n pour relier vos outils,
+            organiser les informations et prendre en charge les étapes répétitives de vos processus métier.
           </p>
           <p>
-            Ce workflow rassemble ces étapes dans un processus structuré. Il automatise les
-            tâches répétitives tout en conservant une validation humaine avant l'envoi des réponses.
+            L'objectif : automatiser les actions récurrentes, connecter les applications pour
+            éviter les ressaisies et structurer les demandes, les données et le suivi dans un processus clair.
           </p>
         </div>
       </section>
 
       <section class="features section">
         <div class="section-heading">
-          <div class="section-label">02 / LE FONCTIONNEMENT</div>
-          <h2>Un parcours en quatre étapes.</h2>
-          <p>De la réception du message jusqu'au suivi de l'échange.</p>
+          <div class="section-label">ÉTUDE DE CAS · RÉCEPTION INTELLIGENTE DES DEMANDES</div>
+          <h2>Comment une demande traverse le workflow.</h2>
+          <p>Des entrées distinctes convergent vers un traitement commun, puis vers le suivi.</p>
         </div>
         <div class="feature-list">
           {features.map((feature) => (
@@ -145,46 +127,47 @@ const tools = ["n8n", "Gmail", "Google Sheets", "Webhook", "IA"];
       </section>
 
       <section class="architecture section">
-        <div class="section-label">03 / ARCHITECTURE TECHNIQUE</div>
+        <div class="section-label">ZOOM · DE L'ANALYSE IA AU BROUILLON</div>
         <div class="architecture-grid">
           <div>
-            <h2>Des outils reliés dans un seul processus.</h2>
+            <h2>L'IA propose le contenu ; la personne garde la décision d'envoi.</h2>
             <p>
-              n8n coordonne les déclencheurs, les traitements, les échanges avec les services
-              connectés et les vérifications planifiées. Google Sheets sert de support de
-              centralisation et de suivi.
+              Les informations sont centralisées dans Sheets, puis l'IA qualifie la demande,
+              la résume et prépare une proposition. Le texte est placé dans un brouillon Gmail :
+              l'utilisateur le relit, l'ajuste si besoin et l'envoie manuellement.
             </p>
           </div>
           <div class="stack">
             <div><span class="stack-icon n8n">n8n</span><span><b>Orchestration</b><small>Déclencheurs, conditions et traitements</small></span></div>
             <div><span class="stack-icon gmail">G</span><span><b>Gmail</b><small>Réception et préparation des brouillons</small></span></div>
             <div><span class="stack-icon sheets">▦</span><span><b>Google Sheets</b><small>Centralisation et états des demandes</small></span></div>
-            <div><span class="stack-icon ai">✳</span><span><b>Intelligence artificielle</b><small>Analyse et aide à la rédaction</small></span></div>
+            <div><span class="stack-icon ai">✳</span><span><b>Groq · IA</b><small>Qualification, résumé et propositions de contenu</small></span></div>
+            <div><span class="stack-icon sheets">↻</span><span><b>Planification</b><small>Contrôle périodique des statuts et reprise des erreurs</small></span></div>
           </div>
         </div>
       </section>
 
       <section class="result-section">
         <div class="result-copy">
-          <div class="section-label">04 / CE QUE LE SYSTÈME APPORTE</div>
-          <h2>Moins de gestion manuelle. Plus de visibilité.</h2>
+          <div class="section-label">SUIVI DES DEMANDES · CONTRÔLE HUMAIN</div>
+          <h2>Le suivi continue après le brouillon.</h2>
           <p>
-            Les demandes sont regroupées et leur traitement est mieux structuré. Les réponses
-            peuvent être préparées plus rapidement, tandis que le suivi et les relances ne reposent
-            plus uniquement sur des vérifications manuelles.
+            Toutes les 30 minutes, le scénario relit les statuts dans Sheets, vérifie Gmail
+            et reprend les erreurs selon leur prochaine échéance, avec trois tentatives maximum.
+            Il distingue le brouillon préparé, l'envoi réellement détecté et la réponse du prospect.
           </p>
         </div>
         <div class="result-points">
-          <div><span>✓</span> Un point de centralisation pour les demandes</div>
-          <div><span>✓</span> Des informations structurées et suivies</div>
-          <div><span>✓</span> Une assistance IA pour préparer les réponses</div>
-          <div><span>✓</span> Une validation humaine avant l'envoi</div>
+          <div><span>✓</span> Si une réponse est reçue, le suivi est clôturé et la relance arrêtée.</div>
+          <div><span>✓</span> Sans réponse, le suivi continue jusqu'à l'échéance définie.</div>
+          <div><span>✓</span> Après 72 h sans réponse, l'IA prépare un brouillon de relance dans Gmail.</div>
+          <div><span>✓</span> Les e-mails restent relus et envoyés manuellement par une personne.</div>
         </div>
       </section>
 
 
       <section class="offer section" id="expertises">
-        <div class="section-label">05 / LES AUTOMATISATIONS POSSIBLES</div>
+        <div class="section-label">EXEMPLES DE SUJETS À AUTOMATISER</div>
         <div class="offer-heading">
           <h2>Des automatisations pensées autour de votre activité.</h2>
           <p>Chaque workflow part d'un besoin concret, de vos outils existants et de votre façon de travailler. Voici quelques domaines dans lesquels Yannomatiq peut intervenir.</p>
@@ -201,34 +184,34 @@ const tools = ["n8n", "Gmail", "Google Sheets", "Webhook", "IA"];
 
       <section class="collaboration">
         <div class="collab-copy">
-          <div class="section-label">06 / COLLABORATION AGENCES & FREELANCES</div>
-          <h2>Un renfort technique pour vos projets clients.</h2>
-          <p>Vous accompagnez des entreprises sur leur site web, leur marketing, leur CRM ou leurs outils numériques ? Yannomatiq peut intervenir en complément de vos prestations pour concevoir la partie automatisation.</p>
+          <div class="section-label">MÉTHODE DE COLLABORATION · DU BESOIN AU WORKFLOW TESTÉ</div>
+          <h2>Une méthode claire, du besoin au workflow testé.</h2>
+          <p>Yannomatiq avance en quatre temps : comprendre le besoin et les irritants, concevoir les déclencheurs et les règles, construire le workflow n8n, puis tester et ajuster. L'accompagnement peut se faire en direct avec les entreprises ou en partenaire technique des agences.</p>
         </div>
         <div class="collab-points">
-          <div><span>↗</span><p><b>Renfort n8n</b><small>Conception et mise en place de workflows pour vos clients.</small></p></div>
-          <div><span>↗</span><p><b>Partenaire technique</b><small>Intervention ponctuelle ou collaboration selon le projet.</small></p></div>
-          <div><span>↗</span><p><b>Prestation complémentaire</b><small>Associer votre expertise métier ou digitale à une automatisation sur mesure.</small></p></div>
-          <div><span>↗</span><p><b>Échange transparent</b><small>Périmètre, fonctionnement et responsabilités définis avant chaque intervention.</small></p></div>
+          <div><span>01</span><p><b>Comprendre</b><small>Besoin et irritants.</small></p></div>
+          <div><span>02</span><p><b>Concevoir</b><small>Déclencheurs et règles.</small></p></div>
+          <div><span>03</span><p><b>Construire</b><small>Développement n8n.</small></p></div>
+          <div><span>04</span><p><b>Tester</b><small>Vérifications et ajustements.</small></p></div>
         </div>
       </section>
 
       <section class="transparency">
         <div class="transparency-mark">i</div>
         <div>
-          <b>À propos de cette réalisation</b>
+          <b>Réalisation indépendante · contrôle humain</b>
           <p>
-            Ce workflow est une réalisation indépendante de Yannomatiq, fonctionnelle et testée.
-            Il n'est pas présenté comme un déploiement réalisé chez un client. Les gains de temps
-            et résultats chiffrés n'ont pas été mesurés dans un contexte client.
+            Ce workflow a été développé et testé par Yannomatiq comme démonstration fonctionnelle,
+            sans déploiement chez un client. Il crée des brouillons, jamais des e-mails envoyés :
+            la relecture et le clic « Envoyer » restent humains.
           </p>
         </div>
       </section>
 
       <section class="contact">
         <div class="contact-kicker">UN PROCESSUS À AUTOMATISER ?</div>
-        <h2>Votre activité a ses propres contraintes.<br /><span>Construisons le bon workflow.</span></h2>
-        <p>Décrivons votre besoin et voyons comment simplifier les tâches qui vous prennent du temps.</p>
+        <h2>Parlons de votre prochain <span>workflow.</span></h2>
+        <p>En direct avec les entreprises ou en partenaire technique des agences : construisons une automatisation adaptée à votre besoin.</p>
         <a class="contact-button" href="mailto:perso.241246@gmail.com?subject=Projet%20d%27automatisation">
           Présenter mon projet <span>↗</span>
         </a>
