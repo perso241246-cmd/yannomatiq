@@ -61,7 +61,7 @@ const tools = ["n8n", "Gmail", "Google Sheets", "Webhook", "Groq"];
           </div>
           <div class="hero-actions">
             <a class="primary-button" href="#fonctionnement">Voir le fonctionnement <span>↓</span></a>
-            <a class="portfolio-download" href="/portfolio-yannomatiq.pdf" target="_blank" rel="noopener">Ouvrir le portfolio PDF ↗</a>
+            <a class="portfolio-download" href="/portfolio-yannomatiq.pdf" download><span aria-hidden="true">↓</span> Télécharger le portfolio PDF</a>
           </div>
         </div>
 
@@ -270,8 +270,9 @@ const tools = ["n8n", "Gmail", "Google Sheets", "Webhook", "Groq"];
   .hero-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 30px; }
   .hero-tags span { padding: 6px 10px; border: 1px solid #dce4e0; border-radius: 5px; color: #596662; font-size: 10px; font-weight: 650; }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
-  .portfolio-download { color: #398b78; font-size: 12px; font-weight: 750; }
-  .portfolio-download:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .portfolio-download { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 18px; border: 1px solid #398b78; border-radius: 6px; background: #e2eee9; color: #246b5c; font-size: 12px; font-weight: 800; box-shadow: 0 3px 0 rgba(41,52,58,.08); transition: transform .2s, background .2s; }
+  .portfolio-download:hover { transform: translateY(-2px); background: #cfe5dc; }
+  .portfolio-download span { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; background: #398b78; color: #fff; font-size: 15px; }
   .primary-button, .contact-button { display: inline-flex; align-items: center; gap: 22px; padding: 14px 18px; border-radius: 6px; background: #29343a; color: white; font-size: 12px; font-weight: 700; transition: transform .2s, background .2s; }
   .primary-button:hover, .contact-button:hover { transform: translateY(-2px); background: #405158; }
   .hero-visual { position: relative; overflow: hidden; padding: 22px; border: 1px solid #3c4c51; border-radius: 13px; color: white; background: radial-gradient(ellipse at 70% 0%, #3b5555 0%, transparent 48%), #202a2f; box-shadow: 0 24px 70px #29343a20; }
