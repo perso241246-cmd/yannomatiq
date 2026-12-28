@@ -970,4 +970,17 @@ downloadDialog.close();
     .header-button { display: none; } /* doublon du lien « Workflows » */
     .header .logo { font-size: 17px; }
   }
+
+  .audience-section { padding: 100px 10%; background: #f3f5f4; }
+  .audience-section .section-kicker { color: var(--turquoise-ink); }
+  .audience-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 35px; }
+  .audience-list span { padding: 9px 13px; border: 1px solid var(--border-light); border-radius: 5px; background: #fff; color: var(--muted); font-size: .8125rem; font-weight: 650; }
+  .audience-examples { display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid var(--border-light); border-left: 1px solid var(--border-light); }
+  .audience-examples div { display: grid; gap: 5px; padding: 20px; border-right: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); background: #fff; }
+  .audience-examples b { font-size: .875rem; }
+  .audience-examples span { color: var(--muted); font-size: .75rem; }
+  .audience-link { margin-top: 26px; border-color: var(--border-light); color: var(--anthracite); }
+  .audience-link span { color: var(--turquoise-ink); }
+  @media (max-width: 900px) { .audience-section { padding: 80px 7%; } .audience-examples { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 420px) { .audience-section { padding: 65px 7%; } .audience-examples { grid-template-columns: 1fr; } }
 </style>
