@@ -6,7 +6,7 @@ const contactHref = contactEmail
   : "mailto:";
 
 const title = "Yannomatiq — Automatisez l'inutile";
-const description = "Yannomatiq : des automatisations pour simplifier votre quotidien professionnel et libérer votre temps.";
+const description = "Yannomatiq conçoit des automatisations n8n sur mesure pour les agences web et digitales, consultants, freelances et PME : demandes entrantes, connexion d'outils, IA et suivi.";
 
 const navLinks = [
   { href: "#accueil", label: "Accueil" },
@@ -17,9 +17,9 @@ const navLinks = [
 ];
 
 const flowSteps = [
-  { icon: "✉", title: "Nouveau message", meta: "Gmail · Déclencheur" },
-  { icon: "⌘", title: "Traitement automatique", meta: "n8n · Automatisation" },
-  { icon: "▦", title: "Données enregistrées", meta: "Google Sheets · Résultat" },
+  { icon: "✉", title: "Demande reçue", meta: "Gmail · Formulaire web" },
+  { icon: "⌘", title: "Analyse et centralisation", meta: "n8n · IA · Google Sheets" },
+  { icon: "▤", title: "Brouillon préparé", meta: "Gmail · Validation humaine" },
 ];
 
 const benefits = [
@@ -99,7 +99,7 @@ const workflows = [
         {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
       </nav>
 
-      <a class="header-button" href="#workflows">Explorer les workflows <span aria-hidden="true">↗</span></a>
+      <a class="header-button" href="/realisations">Voir le portfolio <span aria-hidden="true">↗</span></a>
     </header>
 
     <main id="contenu">
@@ -107,24 +107,23 @@ const workflows = [
         <div class="hero-content">
           <div class="eyebrow">
             <span class="status-dot"></span>
-            L'automatisation accessible à tous
+            AUTOMATISATION SUR MESURE · N8N
           </div>
 
           <h1>Automatisez l'inutile.<br /><span>Libérez votre temps.</span></h1>
 
           <p class="hero-description">
-            Moins de tâches répétitives, plus de temps pour ce qui compte vraiment.
-            Découvrez des automatisations conçues pour simplifier votre quotidien.
+            Yannomatiq relie vos outils, structure vos informations et prend en charge les étapes répétitives de vos processus métier.
           </p>
 
           <div class="hero-actions">
-            <a class="button button-primary" href="#workflows">Découvrir les workflows <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" href="#apropos">En savoir plus</a>
+            <a class="button button-primary" href="/realisations">Découvrir une réalisation <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#contact">Parler de mon besoin</a>
           </div>
 
           <div class="hero-note">
             <span class="note-line"></span>
-            Des solutions concrètes, sans complexité inutile.
+            Pour les agences, freelances, consultants et PME.
           </div>
         </div>
 
@@ -135,8 +134,8 @@ const workflows = [
 
           <div class="workflow-card">
             <div class="workflow-top">
-              <span class="workflow-label">WORKFLOW AUTOMATISÉ</span>
-              <span class="live"><span></span> ACTIF</span>
+              <span class="workflow-label">ÉTUDE DE CAS · N8N</span>
+              <span class="live"><span></span> CONÇU & TESTÉ</span>
             </div>
 
             {flowSteps.map((step, index) => (
@@ -155,13 +154,13 @@ const workflows = [
 
             <div class="workflow-bottom">
               <span class="bottom-dot"></span>
-              <span>Exécution terminée</span>
-              <span class="duration">1,2 s</span>
+              <span>Envoi après validation humaine</span>
+              <span class="duration">GMAIL</span>
             </div>
           </div>
 
-          <div class="floating-tag tag-top">+ Temps gagné</div>
-          <div class="floating-tag tag-bottom">Automatisation réussie ✓</div>
+          <div class="floating-tag tag-top">Analyse IA</div>
+          <div class="floating-tag tag-bottom">Brouillon à valider ✓</div>
         </div>
       </section>
 
@@ -169,7 +168,7 @@ const workflows = [
         <div class="section-heading">
           <span class="section-kicker">POURQUOI AUTOMATISER ?</span>
           <h2>Votre temps mérite mieux.</h2>
-          <p>Les tâches répétitives occupent vos journées. L'automatisation permet de reprendre le contrôle.</p>
+          <p>Automatiser, connecter et structurer : trois leviers pour rendre vos processus plus fluides, sans ajouter de complexité.</p>
         </div>
 
         <div class="benefit-grid">
@@ -183,12 +182,35 @@ const workflows = [
         </div>
       </section>
 
+      <section class="audience-section">
+        <div class="section-heading">
+          <span class="section-kicker">POUR QUI ?</span>
+          <h2>Un appui technique adapté à votre activité.</h2>
+          <p>Yannomatiq intervient auprès des structures qui veulent fluidifier leurs opérations ou compléter leurs prestations digitales.</p>
+        </div>
+        <div class="audience-list">
+          <span>Agences web et digitales</span>
+          <span>Agences de communication et marketing</span>
+          <span>Consultants Growth</span>
+          <span>Spécialistes IA</span>
+          <span>Intégrateurs CRM / Notion</span>
+          <span>Freelances, consultants et PME</span>
+        </div>
+        <div class="audience-examples">
+          <div><b>Demandes entrantes</b><span>Collecte et qualification</span></div>
+          <div><b>Synchronisation</b><span>Outils et données</span></div>
+          <div><b>Réponses préparées</b><span>Brouillons et notifications</span></div>
+          <div><b>Suivi & relances</b><span>Statuts et rappels</span></div>
+        </div>
+        <a class="button button-secondary audience-link" href="/realisations">Voir l'étude de cas détaillée <span aria-hidden="true">↗</span></a>
+      </section>
+
       <section class="library" id="workflows">
         <div class="library-heading">
           <div>
-            <span class="section-kicker">BIBLIOTHÈQUE GRATUITE</span>
-            <h2>Des workflows prêts à l'emploi.</h2>
-            <p>Découvrez des automatisations pour simplifier différentes tâches de votre quotidien.</p>
+            <span class="section-kicker">RESSOURCES GRATUITES</span>
+            <h2>Des exemples pour passer à l'action.</h2>
+            <p>Retrouvez des workflows et guides pour découvrir les possibilités de l'automatisation avec n8n.</p>
           </div>
           <span class="library-count">{String(workflows.length).padStart(2, "0")} EXEMPLES</span>
         </div>
@@ -232,11 +254,11 @@ const workflows = [
 
       <section class="custom-section" id="contact">
         <div class="custom-content">
-          <span class="section-kicker">UN BESOIN PARTICULIER ?</span>
-          <h2>Votre activité est unique.<br /><span>Vos automatisations aussi.</span></h2>
+          <span class="section-kicker">EN DIRECT OU EN PARTENARIAT</span>
+          <h2>Un processus à automatiser ?<br /><span>Parlons de votre prochain workflow.</span></h2>
           <p>
-            Chaque entreprise a ses propres habitudes et contraintes.
-            L'objectif est de concevoir des automatisations adaptées à votre fonctionnement réel.
+            En direct avec les entreprises ou en renfort technique pour les agences,
+            Yannomatiq conçoit des automatisations adaptées à vos outils et à vos contraintes.
           </p>
           <a class="button button-light" href={contactHref}>Parlons de votre projet <span aria-hidden="true">↗</span></a>
         </div>
