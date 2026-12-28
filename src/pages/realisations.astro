@@ -27,6 +27,9 @@ const tools = ["n8n", "Gmail", "Google Sheets", "Webhook", "Groq"];
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://yannomatiq.pages.dev/realisations/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://yannomatiq.pages.dev/realisations/" />
     <title>{title}</title>
   </head>
   <body>
@@ -56,7 +59,10 @@ const tools = ["n8n", "Gmail", "Google Sheets", "Webhook", "Groq"];
           <div class="hero-tags">
             {tools.map((tool) => <span>{tool}</span>)}
           </div>
-          <a class="primary-button" href="#fonctionnement">Voir une réalisation concrète <span>↓</span></a>
+          <div class="hero-actions">
+            <a class="primary-button" href="#fonctionnement">Voir le fonctionnement <span>↓</span></a>
+            <a class="portfolio-download" href="/portfolio-yannomatiq.pdf" target="_blank" rel="noopener">Ouvrir le portfolio PDF ↗</a>
+          </div>
         </div>
 
         <div class="hero-visual" aria-label="Schéma simplifié du workflow de réception des demandes">
@@ -263,6 +269,9 @@ const tools = ["n8n", "Gmail", "Google Sheets", "Webhook", "Groq"];
   .hero-lead { max-width: 510px; margin: 24px 0 25px; color: #687571; font-size: 16px; line-height: 1.8; }
   .hero-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 30px; }
   .hero-tags span { padding: 6px 10px; border: 1px solid #dce4e0; border-radius: 5px; color: #596662; font-size: 10px; font-weight: 650; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+  .portfolio-download { color: #398b78; font-size: 12px; font-weight: 750; }
+  .portfolio-download:hover { text-decoration: underline; text-underline-offset: 4px; }
   .primary-button, .contact-button { display: inline-flex; align-items: center; gap: 22px; padding: 14px 18px; border-radius: 6px; background: #29343a; color: white; font-size: 12px; font-weight: 700; transition: transform .2s, background .2s; }
   .primary-button:hover, .contact-button:hover { transform: translateY(-2px); background: #405158; }
   .hero-visual { position: relative; overflow: hidden; padding: 22px; border: 1px solid #3c4c51; border-radius: 13px; color: white; background: radial-gradient(ellipse at 70% 0%, #3b5555 0%, transparent 48%), #202a2f; box-shadow: 0 24px 70px #29343a20; }
@@ -342,6 +351,7 @@ const tools = ["n8n", "Gmail", "Google Sheets", "Webhook", "Groq"];
   @media (max-width: 850px) {
     .hero { grid-template-columns: 1fr; gap: 45px; padding-top: 55px; }
     .hero-visual { max-width: 620px; width: 100%; margin: auto; }
+    .hero-actions { align-items: flex-start; flex-direction: column; }
     .project-facts { margin: 0 25px; grid-template-columns: repeat(2,1fr); row-gap: 22px; }
     .project-facts > div:nth-child(2) { border: 0; }
     .architecture-grid, .result-section { grid-template-columns: 1fr; gap: 30px; }
