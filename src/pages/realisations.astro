@@ -98,10 +98,23 @@ const tools = ["n8n", "Gmail", "Google Sheets", "Webhook", "Groq"];
             Yannomatiq conçoit des automatisations sur mesure avec n8n pour relier vos outils,
             organiser les informations et prendre en charge les étapes répétitives de vos processus métier.
           </p>
-          <p>
-            L'objectif : automatiser les actions récurrentes, connecter les applications pour
-            éviter les ressaisies et structurer les demandes, les données et le suivi dans un processus clair.
-          </p>
+        </div>
+        <div class="intro-pillars">
+          <article>
+            <span class="pillar-icon">↻</span>
+            <div><h3>Automatiser</h3><p>Réduire les tâches répétitives, les contrôles manuels et les oublis.</p></div>
+            <span class="pillar-number">01</span>
+          </article>
+          <article>
+            <span class="pillar-icon">⌘</span>
+            <div><h3>Connecter</h3><p>Faire communiquer vos applications et éviter les ressaisies.</p></div>
+            <span class="pillar-number">02</span>
+          </article>
+          <article>
+            <span class="pillar-icon">▤</span>
+            <div><h3>Structurer</h3><p>Centraliser les demandes, les informations et le suivi dans un processus clair.</p></div>
+            <span class="pillar-number">03</span>
+          </article>
         </div>
       </section>
 
@@ -283,9 +296,15 @@ const tools = ["n8n", "Gmail", "Google Sheets", "Webhook", "Groq"];
   .project-facts b { font-size: 11px; font-weight: 700; }
   .project-facts .status-dot { margin-right: 6px; }
   .section { max-width: 1120px; margin: auto; padding: 105px 28px; }
-  .intro { display: grid; grid-template-columns: .65fr 1.35fr; gap: 7vw; }
-  .intro-content h2, .section-heading h2, .architecture h2, .result-copy h2 { margin: 0 0 20px; font-size: clamp(30px, 3.5vw, 43px); line-height: 1.12; letter-spacing: -.05em; }
+  .intro { display: grid; grid-template-columns: .65fr 1.35fr; column-gap: 7vw; row-gap: 30px; padding-top: 72px; padding-bottom: 78px; }
+  .intro-content h2, .section-heading h2, .architecture h2, .result-copy h2 { margin: 0 0 16px; font-size: clamp(30px, 3.5vw, 43px); line-height: 1.12; letter-spacing: -.05em; }
   .intro-content p, .section-heading p, .architecture p, .result-copy p { max-width: 690px; color: #697671; font-size: 14px; line-height: 1.9; }
+  .intro-pillars { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .intro-pillars article { position: relative; display: flex; align-items: flex-start; gap: 14px; min-height: 132px; padding: 21px; border: 1px solid #dce4e0; border-radius: 9px; background: #f8f9f8; }
+  .pillar-icon { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 8px; background: #e2eee9; color: #398b78; font-size: 18px; font-weight: 800; }
+  .intro-pillars h3 { margin: 1px 0 6px; font-size: 15px; letter-spacing: -.02em; }
+  .intro-pillars p { max-width: 250px; margin: 0; color: #697671; font-size: 11px; line-height: 1.7; }
+  .pillar-number { position: absolute; top: 20px; right: 18px; color: #a1ada7; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
   .section-heading { max-width: 580px; margin-bottom: 35px; }
   .section-heading h2 { margin-top: 15px; }
   .feature-list { border-top: 1px solid #dce4e0; }
@@ -327,6 +346,7 @@ const tools = ["n8n", "Gmail", "Google Sheets", "Webhook", "Groq"];
     .project-facts > div:nth-child(2) { border: 0; }
     .architecture-grid, .result-section { grid-template-columns: 1fr; gap: 30px; }
     .intro { grid-template-columns: 1fr; gap: 20px; }
+    .intro-pillars { grid-template-columns: 1fr; }
     .transparency { margin-right: 25px; margin-left: 25px; }
   }
   @media (max-width: 560px) {
