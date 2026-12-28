@@ -122,7 +122,7 @@ const workflows = [
           <div class="hero-actions">
             <a class="button button-primary" href="#contact">Parler de mon projet <span aria-hidden="true">↗</span></a>
             <a class="button button-secondary" href="/realisations">Voir l'étude de cas</a>
-            <a class="button button-text" href="/portfolio-yannomatiq.pdf" target="_blank" rel="noopener">Télécharger le portfolio PDF ↓</a>
+            <a class="button button-pdf" href="/portfolio-yannomatiq.pdf" download><span aria-hidden="true">↓</span> Télécharger le portfolio PDF</a>
           </div>
 
           <div class="hero-note">
@@ -843,8 +843,9 @@ const workflows = [
     .header .logo { font-size: 17px; }
   }
 
-  .button-text { padding-inline: 4px; color: var(--turquoise-ink); background: transparent; }
-  .button-text:hover { color: var(--anthracite); background: transparent; }
+  .button-pdf { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 18px; border: 1px solid #398b78; border-radius: 6px; background: #e2eee9; color: #246b5c; font-weight: 800; box-shadow: 0 3px 0 rgba(41,52,58,.08); }
+  .button-pdf:hover { background: #cfe5dc; transform: translateY(-2px); }
+  .button-pdf span { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; background: #398b78; color: #fff; font-size: 15px; }
   .library-pdf-link { display: inline-flex; align-items: center; margin-left: 18px; color: var(--turquoise-ink); font-size: .875rem; font-weight: 700; }
   .faq-section { padding: 90px 10%; background: #e9eeeb; }
   .faq-list { max-width: 900px; border-top: 1px solid #d3ddd7; }
